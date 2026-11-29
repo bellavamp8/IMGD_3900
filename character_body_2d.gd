@@ -10,6 +10,7 @@ var jump_sound = preload("res://audio/sound effects/bc_jump1.wav")
 var heavy_hit = preload("res://audio/sound effects/bc_hitheavy_muffled.wav")
 var light_hit = preload("res://audio/sound effects/bc_hitlight_muffled.wav")
 var sliding = 0;
+var downdash = 0;
 @onready var speed_controller = get_node("/root/Game/SpeedController")
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -55,6 +56,8 @@ func _physics_process(delta: float) -> void:
 		if not is_on_floor():
 			velocity += (get_gravity() * delta*0.8)
 		
+		if is_on_floor():
+			downdash = 0;
 		if is_on_floor() and sweating and fire:
 			footsteps.set_stream_paused(false)
 			animated_sprite.play("Run (fire sweat)")
@@ -93,14 +96,19 @@ func _physics_process(delta: float) -> void:
 				animated_sprite.play("Jump")
 				
 		#Slide
-		if Input.is_action_just_pressed("slide") and is_on_floor():
-			if (sliding != 1):
-				print("SLIDING START"); #DEBUG ONLY
-				sliding = 1;
-				await get_tree().create_timer(0.75).timeout
-				sliding = 0;
-				print("SLIDING END"); #DEBUG ONLY
-		
+		if Input.is_action_just_pressed("slide"):
+			if is_on_floor():
+				if (sliding != 1):
+					print("SLIDING START"); #####DEBUG ONLY
+					sliding = 1;
+					await get_tree().create_timer(0.75).timeout
+					sliding = 0;
+					print("SLIDING END"); #####DEBUG ONLY
+		#Down Dash
+			elif (downdash == 0):
+				downdash = 1;
+				velocity.y = 750;
+			
 			
 		# Handle jump interrupt
 		# If player stops holding the jump button before the apex of the jump (i.e. while their Y
