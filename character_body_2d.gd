@@ -9,6 +9,7 @@ var deathsoundlock = 0;
 var jump_sound = preload("res://audio/sound effects/bc_jump1.wav")
 var heavy_hit = preload("res://audio/sound effects/bc_hitheavy_muffled.wav")
 var light_hit = preload("res://audio/sound effects/bc_hitlight_muffled.wav")
+var sliding = 0;
 @onready var speed_controller = get_node("/root/Game/SpeedController")
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -74,6 +75,7 @@ func _physics_process(delta: float) -> void:
 
 		# Handle jump.
 		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+			sliding = 0;
 			velocity.y = JUMP_VELOCITY
 			play_jump_sound()
 			footsteps.set_stream_paused(true)
@@ -89,6 +91,16 @@ func _physics_process(delta: float) -> void:
 			else:
 				footsteps.set_stream_paused(true)
 				animated_sprite.play("Jump")
+				
+		#Slide
+		if Input.is_action_just_pressed("slide") and is_on_floor():
+			if (sliding != 1):
+				print("SLIDING START"); #DEBUG ONLY
+				sliding = 1;
+				await get_tree().create_timer(0.75).timeout
+				sliding = 0;
+				print("SLIDING END"); #DEBUG ONLY
+		
 			
 		# Handle jump interrupt
 		# If player stops holding the jump button before the apex of the jump (i.e. while their Y
