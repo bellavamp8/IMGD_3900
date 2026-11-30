@@ -1,68 +1,68 @@
 [gd_scene format=3 uid="uid://dkrqnbr388h1u"]
 
-[ext_resource type="Script" uid="uid://ddta58rnsmwph" path="res://character_body_2d.gd" id="1_2h4hl"]
-[ext_resource type="Texture2D" uid="uid://dx42p5y31usvj" path="res://assets/butler_spritesheet.png" id="2_dw050"]
-[ext_resource type="AudioStream" uid="uid://bp53s0hpvrwtv" path="res://audio/sound effects/footsteps/bc_fs_tile1.wav" id="3_e8p4d"]
-[ext_resource type="AudioStream" uid="uid://bh4tc7k1pksa5" path="res://audio/sound effects/footsteps/bc_fs_tile2.wav" id="4_63upp"]
-[ext_resource type="AudioStream" uid="uid://dalsn47tip4sn" path="res://audio/sound effects/footsteps/bc_fs_tile3.wav" id="5_1h0gp"]
-[ext_resource type="AudioStream" uid="uid://b6wjpnxaa4mss" path="res://audio/sound effects/footsteps/bc_fs_tile4.wav" id="6_367s2"]
-[ext_resource type="AudioStream" uid="uid://bwmvuecusena3" path="res://audio/music/Death Sound.wav" id="7_1jxqw"]
-[ext_resource type="AudioStream" uid="uid://dkvgc1mq3o4ue" path="res://audio/sound effects/bc_hitlight_muffled.wav" id="8_dw050"]
+[ext_resource type="Script" uid="uid://ddta58rnsmwph" path="res://scripts/character_body_2d.gd" id="1_smehm"]
+[ext_resource type="Texture2D" uid="uid://dx42p5y31usvj" path="res://assets/butler_spritesheet.png" id="2_ur7pv"]
+[ext_resource type="AudioStream" uid="uid://bp53s0hpvrwtv" path="res://audio/sound effects/footsteps/bc_fs_tile1.wav" id="3_y4r1p"]
+[ext_resource type="AudioStream" uid="uid://bh4tc7k1pksa5" path="res://audio/sound effects/footsteps/bc_fs_tile2.wav" id="4_d2wvv"]
+[ext_resource type="AudioStream" uid="uid://dalsn47tip4sn" path="res://audio/sound effects/footsteps/bc_fs_tile3.wav" id="5_3v2ag"]
+[ext_resource type="AudioStream" uid="uid://b6wjpnxaa4mss" path="res://audio/sound effects/footsteps/bc_fs_tile4.wav" id="6_jej6c"]
+[ext_resource type="AudioStream" uid="uid://bwmvuecusena3" path="res://audio/music/death.wav" id="7_f1ej7"]
+[ext_resource type="AudioStream" uid="uid://dkvgc1mq3o4ue" path="res://audio/sound effects/bc_hitlight_muffled.wav" id="8_oprun"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b26j0"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(600, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(800, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(1000, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ivps1"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(400, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_urp6f"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(2200, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bwjto"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(1600, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_606se"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(0, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u1c27"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(200, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_op7ga"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(2400, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q13i1"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(2600, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pylmc"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(1800, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pbfsw"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(2000, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5tmop"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(1200, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7ahtn"]
-atlas = ExtResource("2_dw050")
+atlas = ExtResource("2_ur7pv")
 region = Rect2(1400, 0, 200, 200)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lpig7"]
@@ -158,10 +158,10 @@ animations = [{
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_oecdl"]
 shuffle = true
 stream_count = 4
-stream_0 = ExtResource("3_e8p4d")
-stream_1 = ExtResource("4_63upp")
-stream_2 = ExtResource("5_1h0gp")
-stream_3 = ExtResource("6_367s2")
+stream_0 = ExtResource("3_y4r1p")
+stream_1 = ExtResource("4_d2wvv")
+stream_2 = ExtResource("5_3v2ag")
+stream_3 = ExtResource("6_jej6c")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fc0e3"]
 size = Vector2(75, 175)
@@ -207,7 +207,7 @@ _data = {
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=503627217 groups=["player"]]
 scale = Vector2(0.6, 0.6)
-script = ExtResource("1_2h4hl")
+script = ExtResource("1_smehm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=2053304931]
 sprite_frames = SubResource("SpriteFrames_lpig7")
@@ -228,10 +228,10 @@ root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_1jxqw")
 
 [node name="DeathSound" type="AudioStreamPlayer2D" parent="CharacterBody2D" unique_id=471150395]
-stream = ExtResource("7_1jxqw")
+stream = ExtResource("7_f1ej7")
 
 [node name="HitSoundLight" type="AudioStreamPlayer2D" parent="CharacterBody2D" unique_id=1717199041]
-stream = ExtResource("8_dw050")
+stream = ExtResource("8_oprun")
 volume_db = 3.0
 
 [connection signal="animation_finished" from="CharacterBody2D/AnimationPlayer" to="CharacterBody2D" method="_on_animation_player_animation_finished"]

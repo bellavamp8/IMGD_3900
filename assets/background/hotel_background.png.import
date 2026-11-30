@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bu47fu0cfdc47"
-path="res://.godot/imported/wall-blank.png-e67638cbf947c6ffb8d99f8fe3dcc4c3.ctex"
+uid="uid://dpl4luaqj5tmr"
+path="res://.godot/imported/hotel_background.png-8cb36e4b5b4a7b24b7691c3aefad778e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/background/wall-blank.png"
-dest_files=["res://.godot/imported/wall-blank.png-e67638cbf947c6ffb8d99f8fe3dcc4c3.ctex"]
+source_file="res://assets/background/hotel_background.png"
+dest_files=["res://.godot/imported/hotel_background.png-8cb36e4b5b4a7b24b7691c3aefad778e.ctex"]
 
 [params]
 

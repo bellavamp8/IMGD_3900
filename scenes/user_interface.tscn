@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bvaieq823o3ce"]
 
-[ext_resource type="Script" uid="uid://3cbah41rm1b" path="res://timer.gd" id="1_kxhmu"]
-[ext_resource type="Texture2D" uid="uid://b7yks0m61fqno" path="res://assets/progress bar most rounded under.png" id="2_0jl8t"]
-[ext_resource type="AudioStream" uid="uid://bwclwi7gskanf" path="res://audio/music/Alarm Sound.wav" id="2_r3lf1"]
-[ext_resource type="Texture2D" uid="uid://duy62g6cwdl7l" path="res://assets/progress bar most rounded over.png" id="3_up53h"]
-[ext_resource type="Texture2D" uid="uid://4mg82vx4tgq4" path="res://assets/progress bar most rounded progress orange.png" id="4_r3lf1"]
-[ext_resource type="Script" uid="uid://cyg3p3phxig7y" path="res://texture_progress_bar.gd" id="5_up53h"]
+[ext_resource type="Script" uid="uid://3cbah41rm1b" path="res://scripts/timer.gd" id="1_kxhmu"]
+[ext_resource type="Texture2D" uid="uid://b7yks0m61fqno" path="res://assets/progress_bar/progress_bar_under.png" id="2_0jl8t"]
+[ext_resource type="AudioStream" uid="uid://bwclwi7gskanf" path="res://audio/music/alarm.wav" id="2_r3lf1"]
+[ext_resource type="Texture2D" uid="uid://duy62g6cwdl7l" path="res://assets/progress_bar/progress_bar_over.png" id="3_up53h"]
+[ext_resource type="Texture2D" uid="uid://4mg82vx4tgq4" path="res://assets/progress_bar/progress bar_fill.png" id="4_r3lf1"]
+[ext_resource type="Script" uid="uid://cyg3p3phxig7y" path="res://scripts/texture_progress_bar.gd" id="5_up53h"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_i7dvk"]
 

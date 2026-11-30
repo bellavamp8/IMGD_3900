@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7yks0m61fqno"
-path="res://.godot/imported/progress bar most rounded under.png-071421e8aec962b644006e4626b29588.ctex"
+uid="uid://bgfvu0j42q2by"
+path="res://.godot/imported/floor_top.png-1d3880bc57f777906f3009788b4036c1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/progress bar most rounded under.png"
-dest_files=["res://.godot/imported/progress bar most rounded under.png-071421e8aec962b644006e4626b29588.ctex"]
+source_file="res://assets/background/floor_top.png"
+dest_files=["res://.godot/imported/floor_top.png-1d3880bc57f777906f3009788b4036c1.ctex"]
 
 [params]
 

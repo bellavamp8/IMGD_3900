@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cx213qthk0wse"]
 
-[ext_resource type="Texture2D" uid="uid://c20sxly656hxd" path="res://assets/fb75b757e0f79e5f96b0fc0fa75b0560.jpg" id="1_6cxpi"]
-[ext_resource type="Script" uid="uid://fg7bajp73gsj" path="res://game over.gd" id="1_v7q4x"]
+[ext_resource type="Texture2D" uid="uid://c20sxly656hxd" path="res://assets/game_over_background.jpg" id="1_6cxpi"]
+[ext_resource type="Script" uid="uid://fg7bajp73gsj" path="res://scripts/game_over.gd" id="1_v7q4x"]
 
 [node name="Game Over" type="Control" unique_id=1056131833]
 layout_mode = 3

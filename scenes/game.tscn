@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://ddt8wnyr78df6"]
 
-[ext_resource type="Script" uid="uid://carmx2vwmydye" path="res://game.gd" id="1_j5wjh"]
-[ext_resource type="PackedScene" uid="uid://cal0eml0c3qls" path="res://background.tscn" id="1_vrmgq"]
-[ext_resource type="PackedScene" uid="uid://dkrqnbr388h1u" path="res://player.tscn" id="3_r4yoh"]
-[ext_resource type="AudioStream" uid="uid://bno38esb2gsol" path="res://audio/music/Hotel Runner v1.wav" id="4_ya0kd"]
-[ext_resource type="Script" uid="uid://dydbf7oet1158" path="res://speed_controller.gd" id="6_eow3j"]
-[ext_resource type="PackedScene" uid="uid://b1na0baeel3cd" path="res://obstacle_spawner.tscn" id="6_ryrav"]
-[ext_resource type="AudioStream" uid="uid://br4prtiqbtay2" path="res://audio/music/clearobjective.wav" id="7_eow3j"]
-[ext_resource type="PackedScene" uid="uid://bvaieq823o3ce" path="res://user_interface.tscn" id="7_j5wjh"]
+[ext_resource type="Script" uid="uid://carmx2vwmydye" path="res://scripts/game.gd" id="1_j5wjh"]
+[ext_resource type="PackedScene" uid="uid://cal0eml0c3qls" path="res://scenes/background.tscn" id="1_vrmgq"]
+[ext_resource type="PackedScene" uid="uid://dkrqnbr388h1u" path="res://scenes/player.tscn" id="3_r4yoh"]
+[ext_resource type="AudioStream" uid="uid://bno38esb2gsol" path="res://audio/music/theme_music.wav" id="4_ya0kd"]
+[ext_resource type="Script" uid="uid://dydbf7oet1158" path="res://scripts/speed_controller.gd" id="6_eow3j"]
+[ext_resource type="PackedScene" uid="uid://b1na0baeel3cd" path="res://scenes/obstacle_spawner.tscn" id="6_ryrav"]
+[ext_resource type="AudioStream" uid="uid://br4prtiqbtay2" path="res://audio/music/clear_objective.wav" id="7_eow3j"]
+[ext_resource type="PackedScene" uid="uid://bvaieq823o3ce" path="res://scenes/user_interface.tscn" id="7_j5wjh"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_vajwr"]
 stream_count = 1

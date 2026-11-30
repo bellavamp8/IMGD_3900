@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xgcjleb7sh2f"
-path="res://.godot/imported/wall-baseboard.png-54b5088b7cd6e6bde0f4527e26e72c2a.ctex"
+uid="uid://c2js6sn0m84m1"
+path="res://.godot/imported/floor_bottom.png-797da44bb1579ff0af1c84e8c36e0598.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/background/wall-baseboard.png"
-dest_files=["res://.godot/imported/wall-baseboard.png-54b5088b7cd6e6bde0f4527e26e72c2a.ctex"]
+source_file="res://assets/background/floor_bottom.png"
+dest_files=["res://.godot/imported/floor_bottom.png-797da44bb1579ff0af1c84e8c36e0598.ctex"]
 
 [params]
 

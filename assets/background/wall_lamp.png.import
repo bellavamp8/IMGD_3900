@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1jchj7xftp1l"
-path="res://.godot/imported/th.jpg-35700cc765ec6bce53059d4887cdcb02.ctex"
+uid="uid://djebsa8x75r6g"
+path="res://.godot/imported/wall_lamp.png-cbba78ed271ad7d501835990bf0ece94.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/th.jpg"
-dest_files=["res://.godot/imported/th.jpg-35700cc765ec6bce53059d4887cdcb02.ctex"]
+source_file="res://assets/background/wall_lamp.png"
+dest_files=["res://.godot/imported/wall_lamp.png-cbba78ed271ad7d501835990bf0ece94.ctex"]
 
 [params]
 

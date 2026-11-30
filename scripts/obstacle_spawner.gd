@@ -8,7 +8,7 @@ const SPAWN_POINTS: Array[Vector2] = [
 # Distance an obstacle must be from an existing one to be accepted.
 const MIN_SPACING: float = 60.0
 # Scene to spawn.
-const OBSTACLE_SCENE: String = "res://obstacle.tscn"
+const OBSTACLE_SCENE: String = "res://scenes/obstacles/obstacle.tscn"
 # How many times to retry finding a free spot before giving up this spawn.
 const PLACEMENT_ATTEMPTS: int = 20
 # Amount of time between obstacle spawns

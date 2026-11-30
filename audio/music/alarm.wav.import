@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bwclwi7gskanf"
-path="res://.godot/imported/Alarm Sound.wav-75a69c0ea0f2e026cdec579c34c7111a.sample"
+path="res://.godot/imported/alarm.wav-0e4f36b3df2be6c5f06cdd5a725b2a8f.sample"
 
 [deps]
 
-source_file="res://audio/music/Alarm Sound.wav"
-dest_files=["res://.godot/imported/Alarm Sound.wav-75a69c0ea0f2e026cdec579c34c7111a.sample"]
+source_file="res://audio/music/alarm.wav"
+dest_files=["res://.godot/imported/alarm.wav-0e4f36b3df2be6c5f06cdd5a725b2a8f.sample"]
 
 [params]
 
