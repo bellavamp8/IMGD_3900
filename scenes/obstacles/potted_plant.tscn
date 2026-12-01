@@ -33,8 +33,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Obstacle" type="Node2D" unique_id=1661161340 groups=["background"]]
+[node name="Obstacle2" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites") groups=["background"]]
 script = ExtResource("1_eml84")
+animated_sprites = [NodePath("Area2D/Base")]
 
 [node name="Area2D" type="Area2D" parent="." unique_id=478328798]
 
@@ -43,7 +44,7 @@ position = Vector2(1244.5001, 453.42502)
 scale = Vector2(0.77, 0.77)
 shape = SubResource("RectangleShape2D_o1hsu")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1186314889]
+[node name="Base" type="AnimatedSprite2D" parent="Area2D" unique_id=1186314889]
 position = Vector2(1247, 434)
 scale = Vector2(2.428, 2.428)
 sprite_frames = SubResource("SpriteFrames_nq01t")
