@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://ch71kfr1at1je"]
+
+[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle.gd" id="1_utvox"]
+[ext_resource type="Texture2D" uid="uid://ck35ne6670pl3" path="res://assets/obstacles/cleaning_cart_spritesheet.png" id="3_mwovb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1hsu"]
+size = Vector2(189.61038, 185.71426)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utvox"]
+atlas = ExtResource("3_mwovb")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2gin"]
+atlas = ExtResource("3_mwovb")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nq01t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utvox")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2gin")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[node name="Obstacle" type="Node2D" unique_id=1661161340 groups=["background"]]
+script = ExtResource("1_utvox")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=478328798]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=644826466]
+position = Vector2(1247, 439.5)
+scale = Vector2(0.77, 0.77)
+shape = SubResource("RectangleShape2D_o1hsu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1186314889]
+position = Vector2(1247, 434)
+scale = Vector2(2.428, 2.428)
+sprite_frames = SubResource("SpriteFrames_nq01t")
+animation = &"Idle"
