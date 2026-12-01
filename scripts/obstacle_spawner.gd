@@ -43,6 +43,11 @@ func _process(delta: float) -> void:
 	spawn_interval = randf_range(MIN_SPAWN_INTERVAL, MAX_SPAWN_INTERVAL)
 	spawn_obstacle()
 
+func stop_spawning() -> void:
+	auto_spawn = false
+
+func start_spawning() -> void:
+	auto_spawn = true
 
 # Instantiates one obstacle at a random free spawn point.
 func spawn_obstacle() -> void:
