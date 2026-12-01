@@ -5,6 +5,8 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -675.0
 const JUMP_CUTOFF_FACTOR = 0.7
 var deathsoundlock = 0;
+var fastfeetlock = 0;
+
 
 var jump_sound = preload("res://audio/sound effects/bc_jump1.wav")
 var heavy_hit = preload("res://audio/sound effects/bc_hitheavy_muffled.wav")
@@ -19,6 +21,7 @@ var downdash = 0;
 @onready var alive = true
 @onready var fire = false
 @onready var DeathSound: AudioStreamPlayer2D = $DeathSound
+@onready var FastFeet: AudioStreamPlayer = $FastFeet
 
 func play_jump_sound():
 	var jump_sound_player = $sound_effects
@@ -61,6 +64,7 @@ func _physics_process(delta: float) -> void:
 		if is_on_floor() and sweating and fire:
 			footsteps.set_stream_paused(false)
 			animated_sprite.play("Run (fire sweat)")
+			
 		elif is_on_floor() and fire:
 			footsteps.set_stream_paused(false)
 			animated_sprite.play("Run (fire)")
@@ -73,8 +77,13 @@ func _physics_process(delta: float) -> void:
 	
 		if speed_controller.current_speed >= speed_controller.max_speed:
 			is_on_fire()
+			if (fastfeetlock == 0):
+				fastfeetlock = 1;
+				FastFeet.play();
 		else:
 			is_not_on_fire()
+			FastFeet.stop();
+			fastfeetlock = 0;
 
 		# Handle jump.
 		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
