@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bog4ey3vevx8s"]
 
-[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle_movement.gd" id="1_aubd6"]
+[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle.gd" id="1_aubd6"]
 [ext_resource type="Texture2D" uid="uid://ct4mv8w4hyumy" path="res://assets/obstacles/wet_floor_sign_spritesheet.png" id="2_aubd6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_00y7e"]

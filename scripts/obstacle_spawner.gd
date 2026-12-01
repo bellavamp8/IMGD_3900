@@ -3,13 +3,15 @@ extends Node2D
 # List of obstacles
 enum Obstacle {
 	POTTED_PLANT,
-	WET_FLOOR_SIGN
+	WET_FLOOR_SIGN,
+	TOWEL_CART_EMPTY
 }
 
 # Paths to obstacle scenes
 const ObstaclePaths: Dictionary = {
 	Obstacle.POTTED_PLANT: "res://scenes/obstacles/potted_plant.tscn",
-	Obstacle.WET_FLOOR_SIGN: "res://scenes/obstacles/wet_floor_sign.tscn"
+	Obstacle.WET_FLOOR_SIGN: "res://scenes/obstacles/wet_floor_sign.tscn",
+	Obstacle.TOWEL_CART_EMPTY: "res://scenes/obstacles/towel_cart_empty.tscn"
 }
 
 # Amount of time between obstacle spawns

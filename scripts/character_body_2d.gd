@@ -142,4 +142,4 @@ func _physics_process(delta: float) -> void:
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "Death":
-		get_tree().change_scene_to_file("res://game over.tscn")
+		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
