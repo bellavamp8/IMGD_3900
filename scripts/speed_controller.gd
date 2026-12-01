@@ -2,9 +2,9 @@ extends Node2D
 
 # Speed variables
 # Acceleration curve scales with both max speed and accel factor
-@export var start_speed: float = 100
+@export var start_speed: float = 150
 @export var max_speed: float = 500
-@export var accel_factor: float = 0.04
+@export var accel_factor: float = 0.07
 var current_speed = start_speed
 
 # Distance variables
@@ -92,14 +92,14 @@ func objectiveclear() -> void:
 	objective_number += 1
 
 	if (objective_number == 2):
-		start_speed = 150
+		start_speed = 225
 		max_speed = 750
-		accel_factor = 0.06
+		accel_factor = 0.14
 		distance_between_objectives = 60
 	if (objective_number == 3):
-		start_speed = 225
+		start_speed = 338
 		max_speed = 1075
-		accel_factor = 0.09
+		accel_factor = 0.21
 		distance_between_objectives = 90
 
 	current_speed = start_speed
