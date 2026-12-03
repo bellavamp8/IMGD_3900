@@ -95,12 +95,47 @@ func objectiveclear() -> void:
 		start_speed = 225
 		max_speed = 750
 		accel_factor = 0.14
-		distance_between_objectives = 60
+		distance_between_objectives = randi_range(57, 63)
 	if (objective_number == 3):
 		start_speed = 338
 		max_speed = 1075
 		accel_factor = 0.21
-		distance_between_objectives = 90
+		distance_between_objectives = randi_range(85, 95)
+	if (objective_number == 4):
+		start_speed = 507
+		max_speed = 1613
+		accel_factor = 0.28
+		distance_between_objectives = randi_range(114, 126)
+	if (objective_number == 5):
+		start_speed = 507
+		max_speed = 1613
+		accel_factor = 0.28
+		distance_between_objectives = randi_range(114, 126)
+	if (objective_number == 6):
+		start_speed = 760
+		max_speed = 2419
+		accel_factor = 0.35
+		distance_between_objectives = randi_range(142, 157)
+	if (objective_number == 7):
+		start_speed = 760
+		max_speed = 2419
+		accel_factor = 0.35
+		distance_between_objectives = randi_range(142, 157)
+	if (objective_number == 8):
+		start_speed = 1140
+		max_speed = 3628
+		accel_factor = 0.49
+		distance_between_objectives = randi_range(171, 189)
+	if (objective_number == 9):
+		start_speed = 1140
+		max_speed = 3628
+		accel_factor = 0.49
+		distance_between_objectives = randi_range(171, 189)
+	if (objective_number > 9):
+		start_speed = 1710
+		max_speed = 5000
+		accel_factor = 0.56
+		distance_between_objectives = randi_range(200, 220)
 
 	current_speed = start_speed
 	previous_objective_door = next_objective_door
