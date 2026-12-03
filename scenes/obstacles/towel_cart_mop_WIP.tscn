@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://chd7bbqdkv52v"]
+
+[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle.gd" id="1_oyd0e"]
+[ext_resource type="Texture2D" uid="uid://ck35ne6670pl3" path="res://assets/obstacles/cleaning_cart_spritesheet.png" id="2_frpvf"]
+[ext_resource type="Texture2D" uid="uid://cm67sav4nblun" path="res://assets/blank_spritesheet.png" id="3_frpvf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1hsu"]
+size = Vector2(189.61038, 185.71426)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utvox"]
+atlas = ExtResource("2_frpvf")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmxfj"]
+atlas = ExtResource("2_frpvf")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nq01t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utvox")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmxfj")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jirr4"]
+atlas = ExtResource("3_frpvf")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbf2k"]
+atlas = ExtResource("2_frpvf")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bmxfj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jirr4")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xbf2k")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[node name="Obstacle2" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites") groups=["background"]]
+script = ExtResource("1_oyd0e")
+animated_sprites = [NodePath("Area2D/Base")]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=478328798]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=644826466]
+position = Vector2(1247, 439.5)
+scale = Vector2(0.77, 0.77)
+shape = SubResource("RectangleShape2D_o1hsu")
+
+[node name="Base" type="AnimatedSprite2D" parent="Area2D" unique_id=1186314889]
+position = Vector2(1247, 434)
+scale = Vector2(2.428, 2.428)
+sprite_frames = SubResource("SpriteFrames_nq01t")
+animation = &"Idle"
+
+[node name="Top" type="AnimatedSprite2D" parent="Area2D" unique_id=1162468989]
+position = Vector2(1247, 279)
+scale = Vector2(2.428, 2.428)
+sprite_frames = SubResource("SpriteFrames_bmxfj")
+animation = &"Idle"

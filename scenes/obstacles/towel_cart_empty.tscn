@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://ch71kfr1at1je"]
+[gd_scene format=3 uid="uid://bw5k1scorn6h3"]
 
 [ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle.gd" id="1_utvox"]
 [ext_resource type="Texture2D" uid="uid://ck35ne6670pl3" path="res://assets/obstacles/cleaning_cart_spritesheet.png" id="3_mwovb"]
