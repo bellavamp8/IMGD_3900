@@ -1,4 +1,5 @@
 extends Node2D
+@onready var speed_controller = get_node("/root/Game/SpeedController")
 
 # List of obstacles
 enum Obstacle {
@@ -6,6 +7,12 @@ enum Obstacle {
 	WET_FLOOR_SIGN,
 	TOWEL_CART_EMPTY,
 	TREE
+}
+
+enum Obstacle2 {
+	POTTED_PLANT,
+	WET_FLOOR_SIGN,
+	#TOWEL_CART_EMPTY
 }
 
 # Paths to obstacle scenes
@@ -44,7 +51,19 @@ func _process(delta: float) -> void:
 
 # Instantiates one obstacle at a random free spawn point.
 func spawn_obstacle() -> void:
-	var obstacle = Obstacle.values().pick_random()
+	var obstacle
+	print(speed_controller.miniobjective)
+	match speed_controller.miniobjective:
+		0: 
+			obstacle = Obstacle2.values().pick_random()
+		1: 
+			obstacle = Obstacle2.values().pick_random()
+		2: 
+			obstacle = Obstacle2.values().pick_random()
+		3: 
+			obstacle = Obstacle.values().pick_random()
+		_:
+			obstacle = Obstacle.values().pick_random()
 	var obs_scene: PackedScene = load(ObstaclePaths.get(obstacle))
 	if obs_scene == null:
 		push_error("Could not load obstacle scene: %s" % ObstaclePaths.get(obstacle))
