@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bw4q4he502j43"]
 
-[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle.gd" id="1_eml84"]
+[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle_behavior.gd" id="1_eml84"]
 [ext_resource type="Texture2D" uid="uid://cj5bvkpj3r8n4" path="res://assets/obstacles/potted_plant_spritesheet.png" id="2_ivgwl"]
 [ext_resource type="AudioStream" uid="uid://dkvgc1mq3o4ue" path="res://audio/sound effects/bc_hitlight_muffled.wav" id="3_ivgwl"]
 
@@ -34,7 +34,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Obstacle3" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
+[node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
 script = ExtResource("1_eml84")
 animated_sprites = [NodePath("Area2D/Base")]
 hit_sound = NodePath("AudioStreamPlayer2D")

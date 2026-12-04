@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://g78pwwxujlus"]
 
-[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle.gd" id="1_fmab6"]
+[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle_behavior.gd" id="1_fmab6"]
 [ext_resource type="Texture2D" uid="uid://ct4mv8w4hyumy" path="res://assets/obstacles/wet_floor_sign_spritesheet.png" id="2_ssuum"]
 [ext_resource type="AudioStream" uid="uid://dkvgc1mq3o4ue" path="res://audio/sound effects/bc_hitlight_muffled.wav" id="3_fvant"]
 
@@ -34,7 +34,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites","hit_sound") groups=["background"]]
+[node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
 script = ExtResource("1_fmab6")
 animated_sprites = [NodePath("Area2D/Base")]
 hit_sound = NodePath("AudioStreamPlayer2D")

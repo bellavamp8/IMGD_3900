@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crfcccbyexq42"]
 
-[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle.gd" id="1_tjhil"]
+[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle_behavior.gd" id="1_tjhil"]
 [ext_resource type="Texture2D" uid="uid://80n6t8gmwjvk" path="res://assets/obstacles/tree_spritesheet.png" id="2_tjhil"]
 [ext_resource type="Texture2D" uid="uid://cm67sav4nblun" path="res://assets/blank_spritesheet.png" id="3_ieguk"]
 [ext_resource type="AudioStream" uid="uid://dkvgc1mq3o4ue" path="res://audio/sound effects/bc_hitlight_muffled.wav" id="4_tnvsf"]
@@ -82,10 +82,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Obstacle2" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
+[node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
 script = ExtResource("1_tjhil")
 animated_sprites = [NodePath("Area2D/Base"), NodePath("Area2D/TopStanding"), NodePath("Area2D/TopFallen")]
 hit_sound = NodePath("AudioStreamPlayer2D")
+speed_value = 0.4
 
 [node name="Area2D" type="Area2D" parent="." unique_id=478328798]
 
