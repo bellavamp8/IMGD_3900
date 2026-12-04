@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle_behavior.gd" id="1_tjhil"]
 [ext_resource type="Texture2D" uid="uid://80n6t8gmwjvk" path="res://assets/obstacles/tree_spritesheet.png" id="2_tjhil"]
-[ext_resource type="Texture2D" path="res://assets/blank_spritesheet.png" id="3_ieguk"]
+[ext_resource type="Texture2D" uid="uid://cm67sav4nblun" path="res://assets/blank_spritesheet.png" id="3_ieguk"]
 [ext_resource type="AudioStream" uid="uid://dkvgc1mq3o4ue" path="res://audio/sound effects/bc_hitlight_muffled.wav" id="4_tnvsf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o1hsu"]

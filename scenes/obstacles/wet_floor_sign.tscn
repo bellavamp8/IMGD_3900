@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://g78pwwxujlus"]
 
-[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle.gd" id="1_fmab6"]
+[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle_behavior.gd" id="1_fmab6"]
 [ext_resource type="Texture2D" uid="uid://ct4mv8w4hyumy" path="res://assets/obstacles/wet_floor_sign_spritesheet.png" id="2_ssuum"]
 [ext_resource type="AudioStream" uid="uid://dkvgc1mq3o4ue" path="res://audio/sound effects/bc_hitlight_muffled.wav" id="3_fvant"]
 
@@ -34,8 +34,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("hit_sound") groups=["background"]]
+[node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
 script = ExtResource("1_fmab6")
+animated_sprites = [NodePath("Area2D/Base")]
 hit_sound = NodePath("AudioStreamPlayer2D")
 speed_value = 0.4
 
@@ -46,7 +47,7 @@ position = Vector2(1247, 398)
 scale = Vector2(0.77, 0.77)
 shape = SubResource("RectangleShape2D_eml84")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1186314889]
+[node name="Base" type="AnimatedSprite2D" parent="Area2D" unique_id=1186314889]
 position = Vector2(1247, 434)
 scale = Vector2(2.428, 2.428)
 sprite_frames = SubResource("SpriteFrames_nq01t")
