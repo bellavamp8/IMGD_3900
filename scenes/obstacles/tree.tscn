@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://crfcccbyexq42"]
+[gd_scene format=3 uid="uid://cid7gdc2550cc"]
 
 [ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle_behavior.gd" id="1_tjhil"]
 [ext_resource type="Texture2D" uid="uid://80n6t8gmwjvk" path="res://assets/obstacles/tree_spritesheet.png" id="2_tjhil"]
