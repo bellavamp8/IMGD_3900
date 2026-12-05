@@ -23,6 +23,31 @@ var downdash = 0;
 @onready var DeathSound: AudioStreamPlayer2D = $DeathSound
 @onready var FastFeet: AudioStreamPlayer = $FastFeet
 
+var step_timer: float = 0.0
+
+
+
+func _ready() -> void:
+	FastFeet.play();
+
+
+func  footstepspeed(delta: float) -> void:
+	if not alive or not is_on_floor() or sliding == 1:
+		footsteps.stop()
+		step_timer = 0.0
+		return
+
+	var speed_ratio: float = 0.0
+	if speed_controller.max_speed > 0:
+		speed_ratio = clampf(speed_controller.current_speed / speed_controller.max_speed, 0.0, 1.0)
+
+	var interval: float = lerp(1.00, 0.1, speed_ratio)
+
+	step_timer -= delta
+	if step_timer <= 0.0:
+		footsteps.play()
+		step_timer = interval
+			
 func play_jump_sound():
 	var jump_sound_player = $sound_effects
 	jump_sound_player.stream = jump_sound
@@ -55,53 +80,57 @@ func is_not_on_fire() -> void:
 
 func _physics_process(delta: float) -> void:
 	if alive:
+
 		# Add the gravity.
 		if not is_on_floor():
 			velocity += (get_gravity() * delta*0.8)
+		elif is_on_floor():
+			footstepspeed(delta)
 		
 		if is_on_floor():
 			downdash = 0;
 		if is_on_floor() and sweating and fire:
-			footsteps.set_stream_paused(false)
+
 			animated_sprite.play("Run (fire sweat)")
 			
 		elif is_on_floor() and fire:
-			footsteps.set_stream_paused(false)
+
 			animated_sprite.play("Run (fire)")
 		elif is_on_floor() and sweating:
-			footsteps.set_stream_paused(false)
+
 			animated_sprite.play("Run (sweat)")
 		elif is_on_floor():
-			footsteps.set_stream_paused(false)
+	
 			animated_sprite.play("Run")
 	
 		if speed_controller.current_speed >= speed_controller.max_speed:
 			is_on_fire()
 			if (fastfeetlock == 0):
 				fastfeetlock = 1;
-				FastFeet.play();
+				FastFeet.volume_db = -20;
 		else:
 			is_not_on_fire()
-			FastFeet.stop();
+			FastFeet.volume_db = -9999999;
 			fastfeetlock = 0;
 
 		# Handle jump.
 		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 			sliding = 0;
 			velocity.y = JUMP_VELOCITY
+			footsteps.stop()
 			play_jump_sound()
-			footsteps.set_stream_paused(true)
+
 			if sweating and fire:
-				footsteps.set_stream_paused(true)
+	
 				animated_sprite.play("Jump (fire sweat)")
 			elif fire:
-				footsteps.set_stream_paused(true)
+	
 				animated_sprite.play("Jump (fire)")
 			elif sweating:
-				footsteps.set_stream_paused(true)
+	
 				animated_sprite.play("Jump (sweat)")
 			else:
-				footsteps.set_stream_paused(true)
+		
 				animated_sprite.play("Jump")
 				
 		#Slide
@@ -128,13 +157,14 @@ func _physics_process(delta: float) -> void:
 			
 	else:
 		if (deathsoundlock == 0):
+			footsteps.stop()
 			deathsoundlock = 1;
 			DeathSound.play();
 		animated_sprite.play("Fall")
 		if animated_sprite.get_frame() == 2:
 			animated_sprite.pause()
 		animation_player.play("Death")
-		footsteps.set_stream_paused(true)
+	
 		
 
 	# Get the input direction and handle the movement/deceleration.
