@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bw5k1scorn6h3"]
+
+[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle_behavior.gd" id="1_uec0u"]
+[ext_resource type="Texture2D" uid="uid://ck35ne6670pl3" path="res://assets/obstacles/cleaning_cart_spritesheet.png" id="3_mwovb"]
+[ext_resource type="AudioStream" uid="uid://ct203ycioitou" path="res://audio/sound effects/bc_hitheavy_muffled.wav" id="3_ye5ul"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1hsu"]
+size = Vector2(189.61038, 185.71426)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utvox"]
+atlas = ExtResource("3_mwovb")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2gin"]
+atlas = ExtResource("3_mwovb")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nq01t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utvox")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2gin")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
+script = ExtResource("1_uec0u")
+animated_sprites = [NodePath("Area2D/Base")]
+hit_sound = NodePath("AudioStreamPlayer2D")
+speed_value = 0.2
+
+[node name="Area2D" type="Area2D" parent="." unique_id=478328798]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=644826466]
+position = Vector2(1247, 439.5)
+scale = Vector2(0.77, 0.77)
+shape = SubResource("RectangleShape2D_o1hsu")
+
+[node name="Base" type="AnimatedSprite2D" parent="Area2D" unique_id=1186314889]
+position = Vector2(1247, 434)
+scale = Vector2(2.428, 2.428)
+sprite_frames = SubResource("SpriteFrames_nq01t")
+animation = &"Idle"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=617237134]
+stream = ExtResource("3_ye5ul")
+volume_db = 3.0
