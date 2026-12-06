@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://b1na0baeel3cd" path="res://scenes/obstacle_spawner.tscn" id="6_ryrav"]
 [ext_resource type="AudioStream" uid="uid://br4prtiqbtay2" path="res://audio/music/clear_objective.wav" id="7_eow3j"]
 [ext_resource type="PackedScene" uid="uid://bvaieq823o3ce" path="res://scenes/user_interface.tscn" id="7_j5wjh"]
+[ext_resource type="Script" uid="uid://dxdp845jf5eyn" path="res://scripts/pause.gd" id="9_vtaks"]
+[ext_resource type="Texture2D" uid="uid://c20sxly656hxd" path="res://assets/game_over_background.jpg" id="10_kvpfn"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_vajwr"]
 stream_count = 1
@@ -37,3 +39,46 @@ script = ExtResource("6_eow3j")
 stream = ExtResource("7_eow3j")
 
 [node name="UI" parent="." unique_id=239101405 instance=ExtResource("7_j5wjh")]
+
+[node name="Pause" type="Control" parent="." unique_id=117374205 groups=["menu"]]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("9_vtaks")
+
+[node name="Sprite2D" type="Sprite2D" parent="Pause" unique_id=648196749]
+modulate = Color(1, 1, 1, 0.38431373)
+position = Vector2(583, 219.5)
+scale = Vector2(1.636, 1.015)
+texture = ExtResource("10_kvpfn")
+
+[node name="Resume" type="Button" parent="Pause" unique_id=1835755019]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 150.0
+offset_right = 750.0
+offset_bottom = 250.0
+theme_override_font_sizes/font_size = 50
+text = "RESUME"
+
+[node name="Menu" type="Button" parent="Pause" unique_id=895147367]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 275.0
+offset_right = 750.0
+offset_bottom = 375.0
+theme_override_font_sizes/font_size = 50
+text = "MENU"
+
+[node name="Exit" type="Button" parent="Pause" unique_id=461587013]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 400.0
+offset_right = 750.0
+offset_bottom = 500.0
+theme_override_font_sizes/font_size = 50
+text = "EXIT"
+
+[connection signal="pressed" from="Pause/Resume" to="Pause" method="_resume"]
+[connection signal="pressed" from="Pause/Menu" to="Pause" method="_main_menu"]
+[connection signal="pressed" from="Pause/Exit" to="Pause" method="_exit"]

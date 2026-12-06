@@ -3,7 +3,7 @@ extends Panel
 @onready var speed_controller = get_node("/root/Game/SpeedController")
 
 @export var time: float = 60.0
-@export var stopped = false
+@export var running = true
 @export var minutes: int = 0
 @export var seconds: int = 0
 @export var msec: int = 0
@@ -28,6 +28,7 @@ func _process(delta: float) -> void:
 		else:
 			alarmlock = 0;
 		if time <= 0.0:
+			time = 0.0
 			get_tree().call_group("background", "is_scrolling")
 			get_tree().call_group("player", "is_alive")
 			
@@ -42,6 +43,12 @@ func _process(delta: float) -> void:
 func reset_timer() -> void:
 	time = 60.0
 	get_tree().call_group("player", "is_not_sweating")
+
+func pause_timer() -> void:
+	running = false
+
+func start_timer() -> void:
+	running = true
 
 func format_timer() -> String:
 	return "%02d:%02d.%03d" % [minutes, seconds, msec]

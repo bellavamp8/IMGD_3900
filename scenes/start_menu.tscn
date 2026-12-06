@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bu13o5is2dupr"]
+
+[ext_resource type="Script" uid="uid://brm1qkopmgt6o" path="res://scripts/start_menu.gd" id="1_ouf4f"]
+
+[node name="StartMenu" type="Control" unique_id=1185627978]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ouf4f")
+
+[node name="Start" type="Button" parent="." unique_id=128029953]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 400.0
+offset_top = 275.0
+offset_right = 750.0
+offset_bottom = 375.00006
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "START"
+
+[node name="Exit" type="Button" parent="." unique_id=519223648]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 525.0
+offset_right = 750.0
+offset_bottom = 625.0
+theme_override_font_sizes/font_size = 50
+text = "EXIT"
+
+[node name="Credits" type="Button" parent="." unique_id=284906951]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 400.0
+offset_right = 750.0
+offset_bottom = 500.0
+theme_override_font_sizes/font_size = 50
+text = "CREDITS"
+
+[node name="Label" type="Label" parent="." unique_id=797109007]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 80.0
+offset_right = 875.0
+offset_bottom = 230.0
+theme_override_font_sizes/font_size = 100
+text = "HOTEL HELL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Start" to="." method="_start"]
+[connection signal="pressed" from="Exit" to="." method="_exit"]
+[connection signal="pressed" from="Credits" to="." method="_credits"]

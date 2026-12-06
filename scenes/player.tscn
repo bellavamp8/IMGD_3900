@@ -158,6 +158,7 @@ animations = [{
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_oecdl"]
 shuffle = true
+loop = false
 stream_count = 4
 stream_0 = ExtResource("3_y4r1p")
 stream_1 = ExtResource("4_d2wvv")
@@ -216,7 +217,7 @@ animation = &"Run (fire)"
 
 [node name="footsteps" type="AudioStreamPlayer" parent="CharacterBody2D" unique_id=1941456189]
 stream = SubResource("AudioStreamPlaylist_oecdl")
-autoplay = true
+volume_db = -5.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=53566211]
 position = Vector2(-9.166666, 12.500001)

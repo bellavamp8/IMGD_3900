@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://wvndg7odi2xr"]
+
+[ext_resource type="Script" uid="uid://bil2qy71dcfcm" path="res://scripts/credits.gd" id="1_0bpdh"]
+
+[node name="Credits" type="Control" unique_id=39200147]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_0bpdh")
+
+[node name="Back" type="Button" parent="." unique_id=838334205]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 525.0
+offset_right = 750.0
+offset_bottom = 625.0
+theme_override_font_sizes/font_size = 50
+text = "BACK"
+
+[connection signal="pressed" from="Back" to="." method="_main_menu"]
