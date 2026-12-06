@@ -18,7 +18,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if not speed_controller.is_paused():
+	if not speed_controller.is_frozen():
 		time -= delta
 		if time <= 10:
 			if (alarmlock == 0):

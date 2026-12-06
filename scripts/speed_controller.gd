@@ -24,13 +24,13 @@ var mini_clear_lock = false
 @export var miniobjective = 0; #This is the progression value used for spawning, so it's equal to 1/3 of a regular objective.
 
 # Pause variables
-var paused: bool = false # If true, all movement is paused
-var paused_for_time: bool = false # If true, the pause timer will tick down and unpause when it hits 0
-var pause_timer: float
+var frozen: bool = false # If true, all movement is frozen
+var frozen_for_time: bool = false # If true, the freeze timer will tick down and unfreeze when it hits 0
+var freeze_timer: float
 
 # Gets the current speed
 func get_speed() -> float:
-	return current_speed if not paused else 0
+	return current_speed if not frozen else 0
 	
 func get_max_speed() -> float:
 	return max_speed
@@ -62,20 +62,20 @@ func change_speed(difference: float) -> void:
 func reset_speed() -> void:
 	current_speed = start_speed
 
-func pause() -> void:
-	paused = true
-	paused_for_time = false
+func freeze() -> void:
+	frozen = true
+	frozen_for_time = false
 	
-func pause_for_time(time: float) -> void:
-	paused = true
-	paused_for_time = true
-	pause_timer = time
+func freeze_for_time(time: float) -> void:
+	frozen = true
+	frozen_for_time = true
+	freeze_timer = time
 	
-func unpause() -> void:
-	paused = false
+func unfreeze() -> void:
+	frozen = false
 	
-func is_paused() -> bool:
-	return paused
+func is_frozen() -> bool:
+	return frozen
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -84,7 +84,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:	
-	if not paused:
+	if not frozen:
 		# Accelerate
 		if current_speed <= max_speed:
 			current_speed += (accel_factor * max_speed) / (current_speed + 1)
@@ -103,16 +103,16 @@ func _process(delta: float) -> void:
 			if big_clear_lock != true:
 				objectiveclear()
 	else:
-		if paused_for_time:
-			pause_timer -= delta
-			if pause_timer <= 0:
-				unpause()
+		if frozen_for_time:
+			freeze_timer -= delta
+			if freeze_timer <= 0:
+				unfreeze()
 
 
 
 
 func objectiveclear() -> void:
-	pause_for_time(8)
+	freeze_for_time(8)
 	
 	big_clear_lock = true
 	clear_objective_sound.play()
