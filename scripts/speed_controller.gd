@@ -23,9 +23,17 @@ var mini_clear_lock = false
 @onready var clear_objective_sound: AudioStreamPlayer2D = $ClearObjectiveSound
 @export var miniobjective = 0; #This is the progression value used for spawning, so it's equal to 1/3 of a regular objective.
 
+# Pause variables
+var paused: bool = false # If true, all movement is paused
+var paused_for_time: bool = false # If true, the pause timer will tick down and unpause when it hits 0
+var pause_timer: float
+
 # Gets the current speed
 func get_speed() -> float:
-	return current_speed
+	return current_speed if not paused else 0
+	
+func get_max_speed() -> float:
+	return max_speed
 
 # Gets percent distance to next objective (for progress bar)
 func get_progress() -> float:
@@ -54,6 +62,21 @@ func change_speed(difference: float) -> void:
 func reset_speed() -> void:
 	current_speed = start_speed
 
+func pause() -> void:
+	paused = true
+	paused_for_time = false
+	
+func pause_for_time(time: float) -> void:
+	paused = true
+	paused_for_time = true
+	pause_timer = time
+	
+func unpause() -> void:
+	paused = false
+	
+func is_paused() -> bool:
+	return paused
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -61,30 +84,36 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:	
-	
-	# Accelerate
-	if current_speed <= max_speed:
-		current_speed += (accel_factor * max_speed) / (current_speed + 1)
-	
-	# Increase distance
-	distance += delta * current_speed
-	current_door = int(floor(distance)) / distance_between_doors
-	
-	
-	if (current_door % (distance_between_objectives / 3) == 0) and (current_door != 0):
-		if mini_clear_lock != true:
-			miniobjectiveclear();
-	
-	
-	if current_door % next_objective_door == 0 && current_door != 0:
-		if big_clear_lock != true:
-			objectiveclear()
-			
+	if not paused:
+		# Accelerate
+		if current_speed <= max_speed:
+			current_speed += (accel_factor * max_speed) / (current_speed + 1)
+		
+		# Increase distance
+		distance += delta * current_speed
+		current_door = int(floor(distance)) / distance_between_doors
+		
+		
+		if (current_door % (distance_between_objectives / 3) == 0) and (current_door != 0):
+			if mini_clear_lock != true:
+				miniobjectiveclear();
+		
+		
+		if current_door % next_objective_door == 0 && current_door != 0:
+			if big_clear_lock != true:
+				objectiveclear()
+	else:
+		if paused_for_time:
+			pause_timer -= delta
+			if pause_timer <= 0:
+				unpause()
 
 
 
 
 func objectiveclear() -> void:
+	pause_for_time(8)
+	
 	big_clear_lock = true
 	clear_objective_sound.play()
 	get_tree().call_group("timer", "reset_timer")

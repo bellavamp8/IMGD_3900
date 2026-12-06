@@ -75,7 +75,7 @@ func _physics_process(delta: float) -> void:
 			footsteps.set_stream_paused(false)
 			animated_sprite.play("Run")
 	
-		if speed_controller.current_speed >= speed_controller.max_speed:
+		if speed_controller.get_speed() >= speed_controller.get_max_speed():
 			is_on_fire()
 			if (fastfeetlock == 0):
 				fastfeetlock = 1;
@@ -85,48 +85,50 @@ func _physics_process(delta: float) -> void:
 			FastFeet.stop();
 			fastfeetlock = 0;
 
-		# Handle jump.
-		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-			sliding = 0;
-			velocity.y = JUMP_VELOCITY
-			play_jump_sound()
-			footsteps.set_stream_paused(true)
-			if sweating and fire:
+		# Handles all player inputs
+		if not speed_controller.is_paused():
+			# Handle jump.
+			if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+				sliding = 0;
+				velocity.y = JUMP_VELOCITY
+				play_jump_sound()
 				footsteps.set_stream_paused(true)
-				animated_sprite.play("Jump (fire sweat)")
-			elif fire:
-				footsteps.set_stream_paused(true)
-				animated_sprite.play("Jump (fire)")
-			elif sweating:
-				footsteps.set_stream_paused(true)
-				animated_sprite.play("Jump (sweat)")
-			else:
-				footsteps.set_stream_paused(true)
-				animated_sprite.play("Jump")
+				if sweating and fire:
+					footsteps.set_stream_paused(true)
+					animated_sprite.play("Jump (fire sweat)")
+				elif fire:
+					footsteps.set_stream_paused(true)
+					animated_sprite.play("Jump (fire)")
+				elif sweating:
+					footsteps.set_stream_paused(true)
+					animated_sprite.play("Jump (sweat)")
+				else:
+					footsteps.set_stream_paused(true)
+					animated_sprite.play("Jump")
+					
+			#Slide
+			if Input.is_action_just_pressed("slide"):
+				if is_on_floor():
+					if (sliding != 1):
+						print("SLIDING START"); #####DEBUG ONLY
+						sliding = 1;
+						await get_tree().create_timer(0.75).timeout
+						sliding = 0;
+						print("SLIDING END"); #####DEBUG ONLY
+			#Down Dash
+				elif (downdash == 0):
+					downdash = 1;
+					velocity.y = 750;
 				
-		#Slide
-		if Input.is_action_just_pressed("slide"):
-			if is_on_floor():
-				if (sliding != 1):
-					print("SLIDING START"); #####DEBUG ONLY
-					sliding = 1;
-					await get_tree().create_timer(0.75).timeout
-					sliding = 0;
-					print("SLIDING END"); #####DEBUG ONLY
-		#Down Dash
-			elif (downdash == 0):
-				downdash = 1;
-				velocity.y = 750;
+			# Handle jump interrupt
+			# If player stops holding the jump button before the apex of the jump (i.e. while their Y
+			# velocity is upwards), then their velocity gets multiplied by a factor between 0 and 1,
+			# which reduces their jump height less if they held the button for longer
+			if Input.is_action_just_released("ui_accept") and velocity.y < 0.0:
+				velocity.y *= JUMP_CUTOFF_FACTOR
 			
-			
-		# Handle jump interrupt
-		# If player stops holding the jump button before the apex of the jump (i.e. while their Y
-		# velocity is upwards), then their velocity gets multiplied by a factor between 0 and 1,
-		# which reduces their jump height less if they held the button for longer
-		if Input.is_action_just_released("ui_accept") and velocity.y < 0.0:
-			velocity.y *= JUMP_CUTOFF_FACTOR
-			
-	else:
+	else: # Player is dead
+		speed_controller.pause()
 		if (deathsoundlock == 0):
 			deathsoundlock = 1;
 			DeathSound.play();
