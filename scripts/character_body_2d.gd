@@ -24,6 +24,31 @@ var downdash = 0;
 @onready var DeathSound: AudioStreamPlayer2D = $DeathSound
 @onready var FastFeet: AudioStreamPlayer = $FastFeet
 
+var step_timer: float = 0.0
+
+
+
+func _ready() -> void:
+	FastFeet.play();
+
+
+func  footstepspeed(delta: float) -> void:
+	if not alive or not is_on_floor() or sliding == 1:
+		footsteps.stop()
+		step_timer = 0.0
+		return
+
+	var speed_ratio: float = 0.0
+	if speed_controller.max_speed > 0:
+		speed_ratio = clampf(speed_controller.current_speed / speed_controller.max_speed, 0.0, 1.0)
+
+	var interval: float = lerp(1.00, 0.1, speed_ratio)
+
+	step_timer -= delta
+	if step_timer <= 0.0:
+		footsteps.play()
+		step_timer = interval
+			
 func play_jump_sound():
 	var jump_sound_player = $sound_effects
 	jump_sound_player.stream = jump_sound
