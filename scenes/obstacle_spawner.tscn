@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://d0gio1hs43w3g" path="res://scripts/obstacle_spawner.gd" id="1_vyba0"]
 
-[node name="Node2D" type="Node2D" unique_id=881665383]
+[node name="Node2D" type="Node2D" unique_id=881665383 groups=["background"]]
 script = ExtResource("1_vyba0")

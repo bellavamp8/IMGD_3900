@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cx213qthk0wse"]
 
-[ext_resource type="Texture2D" uid="uid://c20sxly656hxd" path="res://assets/game_over_background.jpg" id="1_6cxpi"]
 [ext_resource type="Script" uid="uid://fg7bajp73gsj" path="res://scripts/game_over.gd" id="1_v7q4x"]
 
 [node name="Game Over" type="Control" unique_id=1056131833]
@@ -12,37 +11,47 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_v7q4x")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=743724260]
-position = Vector2(462, 153)
-scale = Vector2(1.924, 1.306)
-texture = ExtResource("1_6cxpi")
-
 [node name="Label" type="Label" parent="." unique_id=66176231]
 layout_mode = 0
-offset_left = 317.0
-offset_top = 151.0
-offset_right = 597.0
-offset_bottom = 219.0
-theme_override_font_sizes/font_size = 92
+offset_left = 275.0
+offset_top = 80.0
+offset_right = 875.0
+offset_bottom = 230.0
+theme_override_font_sizes/font_size = 100
 text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Restart Button" type="Button" parent="." unique_id=780415088]
 layout_mode = 0
-offset_left = 467.0
-offset_top = 333.0
-offset_right = 675.0
-offset_bottom = 408.0
-theme_override_font_sizes/font_size = 48
+offset_left = 400.0
+offset_top = 275.0
+offset_right = 750.0
+offset_bottom = 375.0
+theme_override_font_sizes/font_size = 50
 text = "RESTART"
 
 [node name="Exit Button" type="Button" parent="." unique_id=901535482]
 layout_mode = 0
-offset_left = 469.0
-offset_top = 422.0
-offset_right = 677.0
-offset_bottom = 497.0
-theme_override_font_sizes/font_size = 48
+offset_left = 400.0
+offset_top = 525.0
+offset_right = 750.0
+offset_bottom = 625.0
+theme_override_font_sizes/font_size = 50
 text = "EXIT"
+
+[node name="Menu Button" type="Button" parent="." unique_id=659672440]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.071
+anchor_bottom = 0.07300001
+offset_left = 400.0
+offset_top = 400.0
+offset_right = 668.208
+offset_bottom = 452.69598
+theme_override_font_sizes/font_size = 50
+text = "MENU"
 
 [connection signal="pressed" from="Restart Button" to="." method="_restart"]
 [connection signal="pressed" from="Exit Button" to="." method="_exit"]
+[connection signal="pressed" from="Menu Button" to="." method="_main_menu"]

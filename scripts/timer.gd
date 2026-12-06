@@ -1,7 +1,7 @@
 extends Panel
 
 @export var time: float = 60.0
-@export var stopped = false
+@export var running = true
 @export var minutes: int = 0
 @export var seconds: int = 0
 @export var msec: int = 0
@@ -16,7 +16,11 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	time -= delta
+	if running == true:
+		time -= delta
+	else:
+		time = time
+	
 	msec = fmod(time, 1) * 1000
 	seconds = fmod(time, 60)
 	minutes = time / 60
@@ -31,6 +35,7 @@ func _process(delta: float) -> void:
 	else:
 		alarmlock = 0;
 	if time <= 0.0:
+		running = false
 		get_tree().call_group("background", "is_scrolling")
 		get_tree().call_group("player", "is_alive")
 		
@@ -38,6 +43,12 @@ func _process(delta: float) -> void:
 func reset_timer() -> void:
 	time = 60.0
 	get_tree().call_group("player", "is_not_sweating")
+
+func pause_timer() -> void:
+	running = false
+
+func start_timer() -> void:
+	running = true
 
 func format_timer() -> String:
 	return "%02d:%02d.%03d" % [minutes, seconds, msec]

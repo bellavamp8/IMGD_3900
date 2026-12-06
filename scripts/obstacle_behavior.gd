@@ -17,6 +17,9 @@ func _ready() -> void:
 func is_scrolling() -> void:
 	scrolling = false
 
+func scrolling_again() -> void:
+	scrolling = true
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if scrolling:
