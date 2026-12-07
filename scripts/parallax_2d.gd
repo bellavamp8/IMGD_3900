@@ -14,7 +14,7 @@ func scrolling_again() -> void:
 	scrolling = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	autoscroll.x = -speed_controller.get_speed()
 	
 	if not scrolling:

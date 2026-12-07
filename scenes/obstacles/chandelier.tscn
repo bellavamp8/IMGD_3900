@@ -5,9 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://8e50tt1ks0vp" path="res://assets/obstacles/chandelier_spritesheet.png" id="3_kklku"]
 [ext_resource type="AudioStream" uid="uid://ct203ycioitou" path="res://audio/sound effects/bc_hitheavy_muffled.wav" id="4_kklku"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1hsu"]
-size = Vector2(116.88301, 320.7792)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_kklku"]
 atlas = ExtResource("3_kklku")
 region = Rect2(128, 0, 64, 64)
@@ -89,36 +86,39 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1hsu"]
+size = Vector2(116.88301, 320.7792)
+
 [node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
 script = ExtResource("1_kklku")
-animated_sprites = [NodePath("Area2D/ChandelierFallen"), NodePath("Area2D/Chandelier"), NodePath("Area2D/Chain")]
+animated_sprites = [NodePath("ChandelierFallen"), NodePath("Chandelier"), NodePath("Chain")]
+collision_speed_multipliers = Array[float]([0.4])
 hit_sound = NodePath("AudioStreamPlayer2D")
-speed_value = 0.2
 
-[node name="Area2D" type="Area2D" parent="." unique_id=478328798]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=644826466]
-position = Vector2(1248.0001, 123.5)
-scale = Vector2(0.77, 0.77)
-shape = SubResource("RectangleShape2D_o1hsu")
-
-[node name="Chain" type="AnimatedSprite2D" parent="Area2D" unique_id=918682590]
+[node name="Chain" type="AnimatedSprite2D" parent="." unique_id=918682590]
 position = Vector2(1247, 46)
 scale = Vector2(2.428, 2.428)
 sprite_frames = SubResource("SpriteFrames_nq01t")
 animation = &"Idle"
 
-[node name="Chandelier" type="AnimatedSprite2D" parent="Area2D" unique_id=1725939571]
+[node name="Chandelier" type="AnimatedSprite2D" parent="." unique_id=1725939571]
 position = Vector2(1247, 201)
 scale = Vector2(2.428, 2.428)
 sprite_frames = SubResource("SpriteFrames_mwjt8")
 animation = &"Idle"
 
-[node name="ChandelierFallen" type="AnimatedSprite2D" parent="Area2D" unique_id=1186314889]
+[node name="ChandelierFallen" type="AnimatedSprite2D" parent="." unique_id=1186314889]
 position = Vector2(1247, 434)
 scale = Vector2(2.428, 2.428)
 sprite_frames = SubResource("SpriteFrames_7c8jj")
 animation = &"Idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=478328798]
+
+[node name="Collision" type="CollisionShape2D" parent="Area2D" unique_id=644826466]
+position = Vector2(1248.0001, 123.5)
+scale = Vector2(0.77, 0.77)
+shape = SubResource("RectangleShape2D_o1hsu")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1504434897]
 stream = ExtResource("4_kklku")

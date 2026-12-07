@@ -30,7 +30,7 @@ var freeze_timer: float
 
 # Gets the current speed
 func get_speed() -> float:
-	return current_speed if not frozen else 0
+	return current_speed if not frozen else 0.0
 	
 func get_max_speed() -> float:
 	return max_speed
