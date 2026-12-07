@@ -7,7 +7,7 @@ const MAX_SPAWN_INTERVAL: float = 4
 var spawn_interval: float = randf_range(MIN_SPAWN_INTERVAL, MAX_SPAWN_INTERVAL)
 
 # Distance in units between obstacle spawns within a pattern
-const SPACE_BETWEEN_OBSTACLES: float = 150
+const SPACE_BETWEEN_OBSTACLES: float = 200
 
 # Obstacle spawn timer
 var _timer: float = 0.0
@@ -28,12 +28,7 @@ func _process(delta: float) -> void:
 			_timer = 0.0
 			spawn_interval = randf_range(MIN_SPAWN_INTERVAL, MAX_SPAWN_INTERVAL)
 			
-			var pattern_name
-			match speed_controller.miniobjective:
-				0, 1, 2: 
-					pattern_name = Obstacles.get_patterns_by_stage(0).pick_random()
-				3, _: 
-					pattern_name = Obstacles.get_patterns_by_stage(1).pick_random()
+			var pattern_name = Obstacles.get_patterns_by_stage(speed_controller.miniobjective).pick_random()
 			
 			var pattern = Obstacles.get_pattern(pattern_name)
 			for i in range(len(pattern)):
@@ -44,11 +39,12 @@ func _process(delta: float) -> void:
 
 # Instantiates one obstacle at a given offset from the default obstacle position.
 func spawn_obstacle(obstacle: Obstacles.Obstacle, offset: int) -> void:
-	var obs_scene: PackedScene = load(Obstacles.get_scene_path(obstacle))
-	if obs_scene == null:
-		push_error("Could not load obstacle scene: %s" % Obstacles.get_scene_path(obstacle))
-		return
+	if obstacle != Obstacles.Obstacle.BLANK:
+		var obs_scene: PackedScene = load(Obstacles.get_scene_path(obstacle))
+		if obs_scene == null:
+			push_error("Could not load obstacle scene: %s" % Obstacles.get_scene_path(obstacle))
+			return
 
-	var obs_node = obs_scene.instantiate()
-	obs_node.position.x = offset
-	add_child(obs_node)
+		var obs_node = obs_scene.instantiate()
+		obs_node.position.x = offset
+		add_child(obs_node)
