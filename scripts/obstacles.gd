@@ -7,7 +7,8 @@ enum Obstacle {
 	POTTED_PLANT,
 	WET_FLOOR_SIGN,
 	CLEANING_CART_EMPTY,
-	TREE
+	TREE,
+	CHANDELIER,
 }
 
 # Paths to obstacle scenes
@@ -15,7 +16,8 @@ static var _scene_paths: Dictionary = {
 	Obstacle.POTTED_PLANT: "res://scenes/obstacles/potted_plant.tscn",
 	Obstacle.WET_FLOOR_SIGN: "res://scenes/obstacles/wet_floor_sign.tscn",
 	Obstacle.CLEANING_CART_EMPTY: "res://scenes/obstacles/cleaning_cart_empty.tscn",
-	Obstacle.TREE: "res://scenes/obstacles/tree.tscn"
+	Obstacle.TREE: "res://scenes/obstacles/tree.tscn",
+	Obstacle.CHANDELIER: "res://scenes/obstacles/chandelier.tscn",
 }
 
 ## Returns the resource location path for a given obstacle's scene.
@@ -32,7 +34,7 @@ static var obstacles_by_stage: Dictionary = {
 # Lists of obstacle patterns by stage
 # Each list contains the patterns that get introduced in that stage, not including previous ones
 static var _patterns_by_stage: Dictionary = {
-	0: ["single_plant", "single_wfs", "two_plants"],
+	0: ["single_plant", "single_wfs", "two_plants", "single_chandelier"],
 	1: ["single_tree", "single_cc_empty", "sign_and_cart", "tree_and_plants"],
 }
 
@@ -51,6 +53,7 @@ static var _patterns: Dictionary = {
 	"single_wfs": [Obstacle.WET_FLOOR_SIGN],
 	"single_tree": [Obstacle.TREE],
 	"single_cc_empty": [Obstacle.CLEANING_CART_EMPTY],
+	"single_chandelier": [Obstacle.CHANDELIER],
 	
 	# Length 2
 	"two_plants": [Obstacle.POTTED_PLANT, Obstacle.POTTED_PLANT],
