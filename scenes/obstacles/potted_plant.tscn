@@ -42,6 +42,7 @@ script = ExtResource("1_eml84")
 animated_sprites = [NodePath("Base")]
 collision_speed_multipliers = Array[float]([0.5, 0.8])
 hit_sound = NodePath("AudioStreamPlayer2D")
+tip_over_distance = 75.0
 
 [node name="Base" type="AnimatedSprite2D" parent="." unique_id=1186314889]
 position = Vector2(1247, 434)

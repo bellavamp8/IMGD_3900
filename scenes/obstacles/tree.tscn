@@ -63,6 +63,10 @@ animations = [{
 atlas = ExtResource("2_tjhil")
 region = Rect2(192, 0, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jp14g"]
+atlas = ExtResource("3_ieguk")
+region = Rect2(0, 0, 64, 64)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_tar27"]
 animations = [{
 "frames": [{
@@ -73,7 +77,10 @@ animations = [{
 "name": &"Hit",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jp14g")
+}],
 "loop": 1,
 "name": &"Idle",
 "speed": 5.0
@@ -90,6 +97,7 @@ script = ExtResource("1_tjhil")
 animated_sprites = [NodePath("Base"), NodePath("TopStanding"), NodePath("TopFallen")]
 collision_speed_multipliers = Array[float]([0.3, 0.6])
 hit_sound = NodePath("AudioStreamPlayer2D")
+tip_over_distance = 25.0
 
 [node name="Base" type="AnimatedSprite2D" parent="." unique_id=1186314889]
 position = Vector2(1247, 434)
@@ -101,7 +109,7 @@ animation = &"Idle"
 position = Vector2(1247, 308)
 scale = Vector2(2.428, 2.428)
 sprite_frames = SubResource("SpriteFrames_mwjt8")
-animation = &"Idle"
+animation = &"Hit"
 
 [node name="TopFallen" type="AnimatedSprite2D" parent="." unique_id=924239980]
 position = Vector2(1373, 434)
