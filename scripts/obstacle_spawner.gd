@@ -2,16 +2,16 @@ extends Node2D
 @onready var speed_controller = get_node("/root/Game/SpeedController")
 
 # Amount of time between obstacle spawns
-const MIN_SPAWN_INTERVAL: float = 2
-const MAX_SPAWN_INTERVAL: float = 4
-var spawn_interval: float = randf_range(MIN_SPAWN_INTERVAL, MAX_SPAWN_INTERVAL)
 
-# Distance in units between obstacle spawns within a pattern
-const SPACE_BETWEEN_OBSTACLES: float = 150
+# Distance in units between obstacles within a pattern
+const SPACE_BETWEEN_OBSTACLES: float = 200
+# Distance in units between obstacle patterns
+const MIN_SPAWN_DISTANCE: float = 400
+const MAX_SPAWN_DISTANCE: float = 1000
+var spawn_distance: float
 
-# Obstacle spawn timer
-var _timer: float = 0.0
-
+# Location the last pattern was spawned at
+var last_spawn_location: float
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -21,34 +21,29 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if not speed_controller.is_frozen():
-		_timer += delta
-		
-		if _timer > spawn_interval: # Spawn an obstacle
-			_timer = 0.0
-			spawn_interval = randf_range(MIN_SPAWN_INTERVAL, MAX_SPAWN_INTERVAL)
+	if not speed_controller.is_frozen():		
+		if speed_controller.get_distance() - last_spawn_location >= spawn_distance: # Spawn an obstacle
+			last_spawn_location = speed_controller.get_distance()
+			spawn_distance = randf_range(MIN_SPAWN_DISTANCE, MAX_SPAWN_DISTANCE)
 			
-			var pattern_name
-			match speed_controller.miniobjective:
-				0, 1, 2: 
-					pattern_name = Obstacles.get_patterns_by_stage(0).pick_random()
-				3, _: 
-					pattern_name = Obstacles.get_patterns_by_stage(1).pick_random()
-			
+			var pattern_name = Obstacles.get_patterns_by_stage(speed_controller.miniobjective).pick_random()
 			var pattern = Obstacles.get_pattern(pattern_name)
+			
 			for i in range(len(pattern)):
 				spawn_obstacle(pattern[i], SPACE_BETWEEN_OBSTACLES * i)
+				spawn_distance += SPACE_BETWEEN_OBSTACLES
 
 
 
 
 # Instantiates one obstacle at a given offset from the default obstacle position.
 func spawn_obstacle(obstacle: Obstacles.Obstacle, offset: int) -> void:
-	var obs_scene: PackedScene = load(Obstacles.get_scene_path(obstacle))
-	if obs_scene == null:
-		push_error("Could not load obstacle scene: %s" % Obstacles.get_scene_path(obstacle))
-		return
+	if obstacle != Obstacles.Obstacle.BLANK:
+		var obs_scene: PackedScene = load(Obstacles.get_scene_path(obstacle))
+		if obs_scene == null:
+			push_error("Could not load obstacle scene: %s" % Obstacles.get_scene_path(obstacle))
+			return
 
-	var obs_node = obs_scene.instantiate()
-	obs_node.position.x = offset
-	add_child(obs_node)
+		var obs_node = obs_scene.instantiate()
+		obs_node.position.x = offset
+		add_child(obs_node)

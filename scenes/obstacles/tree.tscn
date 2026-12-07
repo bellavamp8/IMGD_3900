@@ -5,9 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://cm67sav4nblun" path="res://assets/blank_spritesheet.png" id="3_ieguk"]
 [ext_resource type="AudioStream" uid="uid://dkvgc1mq3o4ue" path="res://audio/sound effects/bc_hitlight_muffled.wav" id="4_tnvsf"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1hsu"]
-size = Vector2(116.88301, 295.90918)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_ieguk"]
 atlas = ExtResource("2_tjhil")
 region = Rect2(128, 0, 64, 64)
@@ -66,6 +63,10 @@ animations = [{
 atlas = ExtResource("2_tjhil")
 region = Rect2(192, 0, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jp14g"]
+atlas = ExtResource("3_ieguk")
+region = Rect2(0, 0, 64, 64)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_tar27"]
 animations = [{
 "frames": [{
@@ -76,42 +77,57 @@ animations = [{
 "name": &"Hit",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jp14g")
+}],
 "loop": 1,
 "name": &"Idle",
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1hsu"]
+size = Vector2(116.88301, 203.70139)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tnvsf"]
+radius = 66.2465
+
 [node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
 script = ExtResource("1_tjhil")
-animated_sprites = [NodePath("Area2D/Base"), NodePath("Area2D/TopStanding"), NodePath("Area2D/TopFallen")]
+animated_sprites = [NodePath("Base"), NodePath("TopStanding"), NodePath("TopFallen")]
+collision_speed_multipliers = Array[float]([0.3, 0.6])
 hit_sound = NodePath("AudioStreamPlayer2D")
-speed_value = 0.4
+tip_over_distance = 25.0
 
-[node name="Area2D" type="Area2D" parent="." unique_id=478328798]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=644826466]
-position = Vector2(1248, 397.92505)
-scale = Vector2(0.77, 0.77)
-shape = SubResource("RectangleShape2D_o1hsu")
-
-[node name="Base" type="AnimatedSprite2D" parent="Area2D" unique_id=1186314889]
+[node name="Base" type="AnimatedSprite2D" parent="." unique_id=1186314889]
 position = Vector2(1247, 434)
 scale = Vector2(2.428, 2.428)
 sprite_frames = SubResource("SpriteFrames_nq01t")
 animation = &"Idle"
 
-[node name="TopStanding" type="AnimatedSprite2D" parent="Area2D" unique_id=1725939571]
+[node name="TopStanding" type="AnimatedSprite2D" parent="." unique_id=1725939571]
 position = Vector2(1247, 308)
 scale = Vector2(2.428, 2.428)
 sprite_frames = SubResource("SpriteFrames_mwjt8")
-animation = &"Idle"
+animation = &"Hit"
 
-[node name="TopFallen" type="AnimatedSprite2D" parent="Area2D" unique_id=924239980]
+[node name="TopFallen" type="AnimatedSprite2D" parent="." unique_id=924239980]
 position = Vector2(1373, 434)
 scale = Vector2(2.428, 2.428)
 sprite_frames = SubResource("SpriteFrames_tar27")
 animation = &"Idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=478328798]
+
+[node name="BaseCollision" type="CollisionShape2D" parent="Area2D" unique_id=644826466]
+position = Vector2(1248, 433.42505)
+scale = Vector2(0.77, 0.77)
+shape = SubResource("RectangleShape2D_o1hsu")
+
+[node name="LeafCollision" type="CollisionShape2D" parent="Area2D" unique_id=144848678]
+position = Vector2(1248, 302.00003)
+scale = Vector2(0.77, 0.77)
+shape = SubResource("CircleShape2D_tnvsf")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1504434897]
 stream = ExtResource("4_tnvsf")

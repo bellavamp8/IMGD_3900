@@ -7,7 +7,10 @@ enum Obstacle {
 	POTTED_PLANT,
 	WET_FLOOR_SIGN,
 	CLEANING_CART_EMPTY,
-	TREE
+	CLEANING_CART_MOP,
+	CLEANING_CART_TOWELS,
+	TREE,
+	CHANDELIER,
 }
 
 # Paths to obstacle scenes
@@ -15,32 +18,44 @@ static var _scene_paths: Dictionary = {
 	Obstacle.POTTED_PLANT: "res://scenes/obstacles/potted_plant.tscn",
 	Obstacle.WET_FLOOR_SIGN: "res://scenes/obstacles/wet_floor_sign.tscn",
 	Obstacle.CLEANING_CART_EMPTY: "res://scenes/obstacles/cleaning_cart_empty.tscn",
-	Obstacle.TREE: "res://scenes/obstacles/tree.tscn"
+	Obstacle.CLEANING_CART_MOP: "res://scenes/obstacles/cleaning_cart_mop.tscn",
+	Obstacle.CLEANING_CART_TOWELS: "res://scenes/obstacles/cleaning_cart_towels.tscn",
+	Obstacle.TREE: "res://scenes/obstacles/tree.tscn",
+	Obstacle.CHANDELIER: "res://scenes/obstacles/chandelier.tscn",
 }
 
 ## Returns the resource location path for a given obstacle's scene.
 static func get_scene_path(obstacle: Obstacle) -> String:
 	return _scene_paths.get(obstacle)
 
-# List of obstacles that can spawn in each stage
-# TODO Delete this
-static var obstacles_by_stage: Dictionary = {
-	0: [Obstacle.POTTED_PLANT, Obstacle.WET_FLOOR_SIGN],
-	1: [Obstacle.POTTED_PLANT, Obstacle.WET_FLOOR_SIGN, Obstacle.CLEANING_CART_EMPTY, Obstacle.TREE]
-}
-
-# Lists of obstacle patterns by stage
+# Lists of obstacle patterns by miniobjective/difficulty stage
 # Each list contains the patterns that get introduced in that stage, not including previous ones
 static var _patterns_by_stage: Dictionary = {
-	0: ["single_plant", "single_wfs", "two_plants"],
-	1: ["single_tree", "single_cc_empty", "sign_and_cart", "tree_and_plants"],
+	# Objective 1
+	0: ["single_plant", "single_wfs"],
+	1: [],
+	2: ["two_plants"],
+	# Objective 2
+	3: ["single_chandelier"],
+	4: ["sign_and_chandelier", "chandelier_and_plant", "single_tree"],
+	5: ["tree_and_chandelier", "plant_altar"],
+	# Objective 3
+	6: ["single_cart_empty", "sign_and_cart_empty"],
+	7: ["single_cart_mop", "single_cart_towels", "tree_and_her_kids"],
+	8: ["sign_and_cart_mop", "sign_and_cart_towels"],
+	# Objective 4
+	9: ["line_of_carts_empty"],
+	10: [],
+	11: ["line_of_carts_mop", "line_of_carts_towels"],
 }
 
-## Returns all patterns that can generate at the current stage.
+## Returns all patterns that can generate at the current difficulty stage (miniobjective).
 static func get_patterns_by_stage(stage: int) -> Array:
 	var toReturn = []
 	for i in range(stage + 1):
-		toReturn.append_array(_patterns_by_stage.get(i))
+		var stage_patterns = _patterns_by_stage.get(i)
+		if stage_patterns != null:
+			toReturn.append_array(stage_patterns)
 	return toReturn
 
 # List of all obstacle patterns
@@ -50,14 +65,27 @@ static var _patterns: Dictionary = {
 	"single_plant": [Obstacle.POTTED_PLANT],
 	"single_wfs": [Obstacle.WET_FLOOR_SIGN],
 	"single_tree": [Obstacle.TREE],
-	"single_cc_empty": [Obstacle.CLEANING_CART_EMPTY],
+	"single_chandelier": [Obstacle.CHANDELIER],
+	"single_cart_empty": [Obstacle.CLEANING_CART_EMPTY],
+	"single_cart_mop": [Obstacle.CLEANING_CART_MOP],
+	"single_cart_towels": [Obstacle.CLEANING_CART_TOWELS],
 	
 	# Length 2
 	"two_plants": [Obstacle.POTTED_PLANT, Obstacle.POTTED_PLANT],
-	"sign_and_cart": [Obstacle.WET_FLOOR_SIGN, Obstacle.CLEANING_CART_EMPTY],
+	"sign_and_cart_empty": [Obstacle.WET_FLOOR_SIGN, Obstacle.CLEANING_CART_EMPTY],
+	"sign_and_cart_mop": [Obstacle.WET_FLOOR_SIGN, Obstacle.CLEANING_CART_MOP],
+	"sign_and_cart_towels": [Obstacle.WET_FLOOR_SIGN, Obstacle.CLEANING_CART_TOWELS],
+	"sign_and_chandelier": [Obstacle.WET_FLOOR_SIGN, Obstacle.CHANDELIER],
+	"chandelier_and_plant": [Obstacle.CHANDELIER, Obstacle.POTTED_PLANT],
 	
 	# Length 3
-	"tree_and_plants": [Obstacle.POTTED_PLANT, Obstacle.TREE, Obstacle.POTTED_PLANT],
+	"three_plants": [Obstacle.POTTED_PLANT, Obstacle.POTTED_PLANT, Obstacle.POTTED_PLANT],
+	"tree_and_her_kids": [Obstacle.POTTED_PLANT, Obstacle.TREE, Obstacle.POTTED_PLANT],
+	"tree_and_chandelier": [Obstacle.TREE, Obstacle.BLANK, Obstacle.CHANDELIER],
+	"plant_altar": [Obstacle.CHANDELIER, Obstacle.POTTED_PLANT, Obstacle.CHANDELIER],
+	"line_of_carts_empty": [Obstacle.CLEANING_CART_EMPTY, Obstacle.CLEANING_CART_EMPTY, Obstacle.CLEANING_CART_EMPTY],
+	"line_of_carts_mop": [Obstacle.CLEANING_CART_EMPTY, Obstacle.CLEANING_CART_MOP, Obstacle.CLEANING_CART_EMPTY],
+	"line_of_carts_towels": [Obstacle.CLEANING_CART_EMPTY, Obstacle.CLEANING_CART_TOWELS, Obstacle.CLEANING_CART_EMPTY],
 }
 
 ## Returns the requested pattern as an array of obstacles.

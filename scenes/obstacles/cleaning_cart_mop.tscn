@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://chd7bbqdkv52v"]
+
+[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle_behavior.gd" id="1_frpvf"]
+[ext_resource type="Texture2D" uid="uid://ck35ne6670pl3" path="res://assets/obstacles/cleaning_cart_spritesheet.png" id="2_bmxfj"]
+[ext_resource type="Texture2D" uid="uid://cm67sav4nblun" path="res://assets/blank_spritesheet.png" id="3_jirr4"]
+[ext_resource type="AudioStream" uid="uid://ct203ycioitou" path="res://audio/sound effects/bc_hitheavy_muffled.wav" id="4_bmxfj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utvox"]
+atlas = ExtResource("2_bmxfj")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmxfj"]
+atlas = ExtResource("2_bmxfj")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nq01t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utvox")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmxfj")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jirr4"]
+atlas = ExtResource("3_jirr4")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbf2k"]
+atlas = ExtResource("2_bmxfj")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bmxfj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jirr4")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xbf2k")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1hsu"]
+size = Vector2(189.61038, 185.71426)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tnvsf"]
+size = Vector2(45.45459, 151.55847)
+
+[node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
+script = ExtResource("1_frpvf")
+animated_sprites = [NodePath("Base"), NodePath("Top")]
+collision_speed_multipliers = Array[float]([0.2, 0.7])
+hit_sound = NodePath("AudioStreamPlayer2D")
+
+[node name="Base" type="AnimatedSprite2D" parent="." unique_id=1186314889]
+position = Vector2(1247, 434)
+scale = Vector2(2.428, 2.428)
+sprite_frames = SubResource("SpriteFrames_nq01t")
+animation = &"Idle"
+
+[node name="Top" type="AnimatedSprite2D" parent="." unique_id=1162468989]
+position = Vector2(1247, 279)
+scale = Vector2(2.428, 2.428)
+sprite_frames = SubResource("SpriteFrames_bmxfj")
+animation = &"Idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=478328798]
+
+[node name="BaseCollision" type="CollisionShape2D" parent="Area2D" unique_id=644826466]
+position = Vector2(1247, 439.5)
+scale = Vector2(0.77, 0.77)
+shape = SubResource("RectangleShape2D_o1hsu")
+
+[node name="TopCollision" type="CollisionShape2D" parent="Area2D" unique_id=1439364220]
+position = Vector2(1269.5, 309.35004)
+scale = Vector2(0.77, 0.77)
+shape = SubResource("RectangleShape2D_tnvsf")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=755907493]
+stream = ExtResource("4_bmxfj")
+volume_db = 3.0

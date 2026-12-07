@@ -28,21 +28,23 @@ var frozen: bool = false # If true, all movement is frozen
 var frozen_for_time: bool = false # If true, the freeze timer will tick down and unfreeze when it hits 0
 var freeze_timer: float
 
-# Gets the current speed
+## Gets the current speed
 func get_speed() -> float:
-	return current_speed if not frozen else 0
+	return current_speed if not frozen else 0.0
 	
+## Gets the max speed
 func get_max_speed() -> float:
 	return max_speed
+	
+## Gets the total distance in units
+func get_distance() -> float:
+	return distance
 
-# Gets percent distance to next objective (for progress bar)
+## Gets percent distance to next objective (for progress bar)
 func get_progress() -> float:
 	return (float(current_door) - float(previous_objective_door)) / (float(next_objective_door) - float(previous_objective_door)) * 100
 
-# Gets remaining distance (for progress bar)
-func get_remaining() -> float:
-	return (distance_between_doors - distance)
-
+	
 # Sets the speed, keeping it within boundaries
 func set_speed(speed: float) -> void:
 	current_speed = speed
