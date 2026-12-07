@@ -55,4 +55,4 @@ animation = &"Idle"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=781536836]
 stream = ExtResource("3_ivgwl")
-volume_db = 3.0
+volume_db = 5.0
