@@ -37,7 +37,7 @@ static var _patterns_by_stage: Dictionary = {
 	2: ["two_plants"],
 	# Objective 2
 	3: ["single_chandelier"],
-	4: ["sign_and_chandelier", "plant_and_chandelier", "single_tree"],
+	4: ["sign_and_chandelier", "chandelier_and_plant", "single_tree"],
 	5: ["tree_and_chandelier", "plant_altar"],
 	# Objective 3
 	6: ["single_cart_empty", "sign_and_cart_empty"],
@@ -76,7 +76,7 @@ static var _patterns: Dictionary = {
 	"sign_and_cart_mop": [Obstacle.WET_FLOOR_SIGN, Obstacle.CLEANING_CART_MOP],
 	"sign_and_cart_towels": [Obstacle.WET_FLOOR_SIGN, Obstacle.CLEANING_CART_TOWELS],
 	"sign_and_chandelier": [Obstacle.WET_FLOOR_SIGN, Obstacle.CHANDELIER],
-	"plant_and_chandelier": [Obstacle.POTTED_PLANT, Obstacle.CHANDELIER],
+	"chandelier_and_plant": [Obstacle.CHANDELIER, Obstacle.POTTED_PLANT],
 	
 	# Length 3
 	"three_plants": [Obstacle.POTTED_PLANT, Obstacle.POTTED_PLANT, Obstacle.POTTED_PLANT],
