@@ -1,5 +1,7 @@
 extends Panel
 
+@onready var speed_controller = get_node("/root/Game/SpeedController")
+
 @export var time: float = 60.0
 @export var running = true
 @export var minutes: int = 0
@@ -16,28 +18,26 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if running == true:
+	if not speed_controller.is_frozen():
 		time -= delta
-	else:
-		time = time
-	
+		if time <= 10:
+			if (alarmlock == 0):
+				alarmlock = 1;
+				get_tree().call_group("player", "is_sweating")
+				alarm.play();
+		else:
+			alarmlock = 0;
+		if time <= 0.0:
+			time = 0.0
+			get_tree().call_group("background", "is_scrolling")
+			get_tree().call_group("player", "is_alive")
+			
 	msec = fmod(time, 1) * 1000
 	seconds = fmod(time, 60)
 	minutes = time / 60
 	$Minutes.text = "%02d:" % minutes
 	$Seconds.text = "%02d." % seconds
 	$Msecs.text = "%03d" % msec
-	if time <= 10:
-		if (alarmlock == 0):
-			alarmlock = 1;
-			get_tree().call_group("player", "is_sweating")
-			alarm.play();
-	else:
-		alarmlock = 0;
-	if time <= 0.0:
-		running = false
-		get_tree().call_group("background", "is_scrolling")
-		get_tree().call_group("player", "is_alive")
 		
 
 func reset_timer() -> void:

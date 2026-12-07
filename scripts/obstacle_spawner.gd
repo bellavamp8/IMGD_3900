@@ -21,22 +21,23 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	_timer += delta
-	
-	if _timer > spawn_interval: # Spawn an obstacle
-		_timer = 0.0
-		spawn_interval = randf_range(MIN_SPAWN_INTERVAL, MAX_SPAWN_INTERVAL)
+	if not speed_controller.is_frozen():
+		_timer += delta
 		
-		var pattern_name
-		match speed_controller.miniobjective:
-			0, 1, 2: 
-				pattern_name = Obstacles.get_patterns_by_stage(0).pick_random()
-			3, _: 
-				pattern_name = Obstacles.get_patterns_by_stage(1).pick_random()
-		
-		var pattern = Obstacles.get_pattern(pattern_name)
-		for i in range(len(pattern)):
-			spawn_obstacle(pattern[i], SPACE_BETWEEN_OBSTACLES * i)
+		if _timer > spawn_interval: # Spawn an obstacle
+			_timer = 0.0
+			spawn_interval = randf_range(MIN_SPAWN_INTERVAL, MAX_SPAWN_INTERVAL)
+			
+			var pattern_name
+			match speed_controller.miniobjective:
+				0, 1, 2: 
+					pattern_name = Obstacles.get_patterns_by_stage(0).pick_random()
+				3, _: 
+					pattern_name = Obstacles.get_patterns_by_stage(1).pick_random()
+			
+			var pattern = Obstacles.get_pattern(pattern_name)
+			for i in range(len(pattern)):
+				spawn_obstacle(pattern[i], SPACE_BETWEEN_OBSTACLES * i)
 
 
 
