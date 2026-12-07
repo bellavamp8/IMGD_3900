@@ -66,6 +66,9 @@ func _process(delta: float) -> void:
 	if current_speed <= max_speed:
 		current_speed += (accel_factor * max_speed) / (current_speed + 1)
 	
+	if current_speed < start_speed:
+		current_speed = start_speed
+	
 	# Increase distance
 	distance += delta * current_speed
 	current_door = int(floor(distance)) / distance_between_doors
