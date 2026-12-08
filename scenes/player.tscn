@@ -10,6 +10,22 @@
 [ext_resource type="AudioStream" uid="uid://dkvgc1mq3o4ue" path="res://audio/sound effects/bc_hitlight_muffled.wav" id="8_oprun"]
 [ext_resource type="AudioStream" uid="uid://dwce5phv2xlm7" path="res://audio/music/fastfeet.wav" id="9_ur7pv"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_pf23h"]
+atlas = ExtResource("2_ur7pv")
+region = Rect2(600, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dt7fs"]
+atlas = ExtResource("2_ur7pv")
+region = Rect2(4200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqfne"]
+atlas = ExtResource("2_ur7pv")
+region = Rect2(3200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnwbv"]
+atlas = ExtResource("2_ur7pv")
+region = Rect2(2200, 0, 200, 200)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
 atlas = ExtResource("2_ur7pv")
 region = Rect2(1000, 0, 200, 200)
@@ -88,6 +104,38 @@ region = Rect2(2400, 0, 200, 200)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lpig7"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pf23h")
+}],
+"loop": 1,
+"name": &"Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dt7fs")
+}],
+"loop": 1,
+"name": &"Down (fire sweat)",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqfne")
+}],
+"loop": 1,
+"name": &"Down (fire)",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnwbv")
+}],
+"loop": 1,
+"name": &"Down (sweat)",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ur7pv")
@@ -268,7 +316,7 @@ script = ExtResource("1_smehm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=2053304931]
 sprite_frames = SubResource("SpriteFrames_lpig7")
-animation = &"Slide"
+animation = &"Run"
 
 [node name="footsteps" type="AudioStreamPlayer" parent="CharacterBody2D" unique_id=1941456189]
 stream = SubResource("AudioStreamPlaylist_oecdl")

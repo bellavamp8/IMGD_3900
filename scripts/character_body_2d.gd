@@ -166,11 +166,22 @@ func _physics_process(delta: float) -> void:
 								animated_sprite.play("Slide")
 							await get_tree().create_timer(0.75).timeout
 							sliding = 0;
+							CollisionBox.disabled = false
+							SlideBox.disabled = true
 							print("SLIDING END"); #####DEBUG ONLY
 				# Down Dash
 					elif (downdash == 0):
 						downdash = 1;
 						velocity.y = 750;
+						if sweating and fire:
+							animated_sprite.play("Down (fire sweat)")
+						elif fire:
+							animated_sprite.play("Down (fire)")
+						elif sweating:
+							animated_sprite.play("Down (sweat)")
+						else:
+							animated_sprite.play("Down")
+						
 					
 				# Handle jump interrupt
 				# If player stops holding the jump button before the apex of the jump (i.e. while their Y
