@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://oa20cqnx8cmd"]
+
+[ext_resource type="Script" uid="uid://d2lsvy8gbio6i" path="res://scripts/instructions.gd" id="1_dkfqi"]
+[ext_resource type="Texture2D" uid="uid://dqa2bjia23seh" path="res://assets/obstacles/wet_floor_sign_separated_spritesheet.png" id="2_njqp3"]
+[ext_resource type="Texture2D" uid="uid://cj5bvkpj3r8n4" path="res://assets/obstacles/potted_plant_spritesheet.png" id="3_c00ax"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r7su1"]
+atlas = ExtResource("2_njqp3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fyobn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r7su1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6be6"]
+atlas = ExtResource("3_c00ax")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_stdwv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6be6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Instructions" type="Control" unique_id=50273502]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_dkfqi")
+
+[node name="Info2" type="Label" parent="." unique_id=197376074]
+layout_mode = 0
+offset_left = 580.0
+offset_top = 382.0
+offset_right = 900.0
+offset_bottom = 457.0
+theme_override_font_sizes/font_size = 40
+text = "SLIDE UNDER:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Info1" type="Label" parent="." unique_id=1171970914]
+layout_mode = 0
+offset_left = 606.0
+offset_top = 157.0
+offset_right = 878.0
+offset_bottom = 232.0
+theme_override_font_sizes/font_size = 40
+text = "JUMP OVER:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pause" type="Label" parent="." unique_id=271427242]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 367.0
+offset_right = 204.0
+offset_bottom = 442.0
+theme_override_font_sizes/font_size = 40
+text = "PAUSE:                       ESC"
+vertical_alignment = 1
+
+[node name="Slide" type="Label" parent="." unique_id=704252830]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 270.0
+offset_right = 360.0
+offset_bottom = 345.0
+theme_override_font_sizes/font_size = 40
+text = "DOWN/SLIDE:               S"
+vertical_alignment = 1
+
+[node name="Big Jump" type="Label" parent="." unique_id=492550128]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 180.0
+offset_right = 300.0
+offset_bottom = 255.0
+theme_override_font_sizes/font_size = 40
+text = "TALL JUMP:     (HOLD) W"
+vertical_alignment = 1
+
+[node name="Jump" type="Label" parent="." unique_id=753037114]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 87.0
+offset_right = 201.0
+offset_bottom = 162.0
+theme_override_font_sizes/font_size = 40
+text = "JUMP:                             W"
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="." unique_id=624502850]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 525.0
+offset_right = 750.0
+offset_bottom = 625.0
+theme_override_font_sizes/font_size = 50
+text = "BACK"
+
+[node name="Sign" type="AnimatedSprite2D" parent="." unique_id=1418329448]
+position = Vector2(992, 428.75003)
+scale = Vector2(3.999999, 3.8515625)
+sprite_frames = SubResource("SpriteFrames_fyobn")
+
+[node name="Plant" type="AnimatedSprite2D" parent="." unique_id=1339605187]
+position = Vector2(995.00006, 136.25)
+scale = Vector2(4, 3.9296873)
+sprite_frames = SubResource("SpriteFrames_stdwv")
+
+[connection signal="pressed" from="Back" to="." method="_main_menu"]

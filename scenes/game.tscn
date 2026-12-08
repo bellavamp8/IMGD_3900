@@ -42,6 +42,7 @@ stream = ExtResource("7_eow3j")
 
 [node name="Pause" type="Control" parent="." unique_id=117374205 groups=["menu"]]
 process_mode = 3
+visible = false
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("9_vtaks")

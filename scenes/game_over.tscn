@@ -1,12 +1,156 @@
 [gd_scene format=3 uid="uid://cx213qthk0wse"]
 
 [ext_resource type="Script" uid="uid://fg7bajp73gsj" path="res://scripts/game_over.gd" id="1_v7q4x"]
+[ext_resource type="Texture2D" uid="uid://kyyuo2l24idy" path="res://assets/dead_butler_spritesheet.png" id="2_wqhvx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbwuq"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_racf3"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7m3ot"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(400, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3hpu"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(600, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irg28"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(800, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jtsn"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(1000, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bugq"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(1200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wawo4"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(1400, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56v3a"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(1600, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o57t2"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(1800, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uq3qu"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(2000, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0p6qk"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(2200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4bmq"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(2400, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8nfu"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(2600, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vumy4"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(2800, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlwav"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(3000, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oye1b"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(3200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u27yo"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(3400, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qllq4"]
+atlas = ExtResource("2_wqhvx")
+region = Rect2(3600, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_stdwv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbwuq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_racf3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7m3ot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3hpu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_irg28")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jtsn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8bugq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wawo4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56v3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o57t2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uq3qu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0p6qk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4bmq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8nfu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vumy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlwav")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oye1b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u27yo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qllq4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 11.0
+}]
 
 [node name="Game Over" type="Control" unique_id=1056131833]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_v7q4x")
@@ -24,18 +168,18 @@ vertical_alignment = 1
 
 [node name="Restart Button" type="Button" parent="." unique_id=780415088]
 layout_mode = 0
-offset_left = 400.0
-offset_top = 275.0
-offset_right = 750.0
-offset_bottom = 375.0
+offset_left = 25.0
+offset_top = 525.0
+offset_right = 375.0
+offset_bottom = 625.0
 theme_override_font_sizes/font_size = 50
 text = "RESTART"
 
 [node name="Exit Button" type="Button" parent="." unique_id=901535482]
 layout_mode = 0
-offset_left = 400.0
+offset_left = 775.0
 offset_top = 525.0
-offset_right = 750.0
+offset_right = 1125.0
 offset_bottom = 625.0
 theme_override_font_sizes/font_size = 50
 text = "EXIT"
@@ -46,11 +190,18 @@ anchors_preset = -1
 anchor_right = 0.071
 anchor_bottom = 0.07300001
 offset_left = 400.0
-offset_top = 400.0
-offset_right = 668.208
-offset_bottom = 452.69598
+offset_top = 525.0
+offset_right = 750.0
+offset_bottom = 625.0
 theme_override_font_sizes/font_size = 50
 text = "MENU"
+
+[node name="Dead Butler" type="AnimatedSprite2D" parent="." unique_id=1740774531]
+position = Vector2(571, 313)
+scale = Vector2(1.585, 1.48)
+sprite_frames = SubResource("SpriteFrames_stdwv")
+autoplay = "default"
+frame_progress = 0.7281674
 
 [connection signal="pressed" from="Restart Button" to="." method="_restart"]
 [connection signal="pressed" from="Exit Button" to="." method="_exit"]

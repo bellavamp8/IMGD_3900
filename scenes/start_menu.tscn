@@ -49,6 +49,16 @@ text = "HOTEL HELL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Help" type="Button" parent="." unique_id=1596197624]
+layout_mode = 0
+offset_left = 1025.0
+offset_top = 525.0
+offset_right = 1125.0
+offset_bottom = 625.0
+theme_override_font_sizes/font_size = 50
+text = "?"
+
 [connection signal="pressed" from="Start" to="." method="_start"]
 [connection signal="pressed" from="Exit" to="." method="_exit"]
 [connection signal="pressed" from="Credits" to="." method="_credits"]
+[connection signal="pressed" from="Help" to="." method="_help"]
