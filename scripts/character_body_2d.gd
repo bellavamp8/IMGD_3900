@@ -23,6 +23,8 @@ var downdash = 0;
 @onready var unpaused = true
 @onready var DeathSound: AudioStreamPlayer2D = $DeathSound
 @onready var FastFeet: AudioStreamPlayer = $FastFeet
+@onready var CollisionBox: CollisionShape2D = $CollisionShape2D
+@onready var SlideBox: CollisionShape2D = $CollisionShape2D_Slide
 
 var step_timer: float = 0.0
 
@@ -88,31 +90,34 @@ func is_not_on_fire() -> void:
 func _physics_process(delta: float) -> void:
 	if unpaused:
 		if alive:
-			# Add the gravity.
-			if not is_on_floor():
-				velocity += (get_gravity() * delta*0.8)
-			
-			if is_on_floor():
-				downdash = 0;
+			if sliding == 0:
+				# Add the gravity.
+				if not is_on_floor():
+					velocity += (get_gravity() * delta*0.8)
+					CollisionBox.disabled = false
+					SlideBox.disabled = true
 				
-			if is_on_floor() and sweating and fire:
-				footsteps.set_stream_paused(false)
-				animated_sprite.play("Run (fire sweat)")
-			elif is_on_floor() and fire:
-				footsteps.set_stream_paused(false)
-				animated_sprite.play("Run (fire)")
-			elif is_on_floor() and sweating:
-				footsteps.set_stream_paused(false)
-				animated_sprite.play("Run (sweat)")
-			elif is_on_floor():
-				footsteps.set_stream_paused(false)
-				animated_sprite.play("Run")
-		
-			if speed_controller.current_speed >= speed_controller.max_speed:
-				is_on_fire()
-				if (fastfeetlock == 0):
-					fastfeetlock = 1;
-					FastFeet.play();
+				if is_on_floor():
+					downdash = 0;
+					
+				if is_on_floor() and sweating and fire:
+					footsteps.set_stream_paused(false)
+					animated_sprite.play("Run (fire sweat)")
+				elif is_on_floor() and fire:
+					footsteps.set_stream_paused(false)
+					animated_sprite.play("Run (fire)")
+				elif is_on_floor() and sweating:
+					footsteps.set_stream_paused(false)
+					animated_sprite.play("Run (sweat)")
+				elif is_on_floor():
+					footsteps.set_stream_paused(false)
+					animated_sprite.play("Run")
+			
+				if speed_controller.current_speed >= speed_controller.max_speed:
+					is_on_fire()
+					if (fastfeetlock == 0):
+						fastfeetlock = 1;
+						FastFeet.play();
 			else:
 				is_not_on_fire()
 				FastFeet.stop();
@@ -145,6 +150,20 @@ func _physics_process(delta: float) -> void:
 						if (sliding != 1):
 							print("SLIDING START"); #####DEBUG ONLY
 							sliding = 1;
+							CollisionBox.disabled = true
+							SlideBox.disabled = false
+							if sweating and fire:
+								footsteps.set_stream_paused(true)
+								animated_sprite.play("Slide (fire sweat)")
+							elif fire:
+								footsteps.set_stream_paused(true)
+								animated_sprite.play("Slide (fire)")
+							elif sweating:
+								footsteps.set_stream_paused(true)
+								animated_sprite.play("Slide (sweat)")
+							else:
+								footsteps.set_stream_paused(true)
+								animated_sprite.play("Slide")
 							await get_tree().create_timer(0.75).timeout
 							sliding = 0;
 							print("SLIDING END"); #####DEBUG ONLY
