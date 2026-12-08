@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var speed_controller = get_node("/root/Game/SpeedController")
 @onready var obstacle_spawner = get_node("/root/Game/ObstacleSpawner")
+@onready var character_body = get_node("/root/Game/Player/CharacterBody2D")
 @onready var area: Area2D = $Area2D
 @onready var scrolling = true
 
