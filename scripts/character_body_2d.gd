@@ -126,7 +126,7 @@ func _physics_process(delta: float) -> void:
 			# Handle all user inputs
 			if not speed_controller.is_frozen():
 				# Handle jump.
-				if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+				if Input.is_action_just_pressed("jump") and is_on_floor():
 					sliding = 0;
 					velocity.y = JUMP_VELOCITY
 					play_jump_sound()
@@ -187,7 +187,7 @@ func _physics_process(delta: float) -> void:
 				# If player stops holding the jump button before the apex of the jump (i.e. while their Y
 				# velocity is upwards), then their velocity gets multiplied by a factor between 0 and 1,
 				# which reduces their jump height less if they held the button for longer
-				if Input.is_action_just_released("ui_accept") and velocity.y < 0.0:
+				if Input.is_action_just_released("jump") and velocity.y < 0.0:
 					velocity.y *= JUMP_CUTOFF_FACTOR
 					
 		else:
