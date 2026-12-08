@@ -31,11 +31,11 @@ text = "EXIT"
 
 [node name="Credits" type="Button" parent="." unique_id=284906951]
 layout_mode = 0
-offset_left = 400.0
-offset_top = 400.0
-offset_right = 750.0
-offset_bottom = 500.0
-theme_override_font_sizes/font_size = 50
+offset_left = 975.0
+offset_top = 575.0
+offset_right = 1125.0
+offset_bottom = 625.0
+theme_override_font_sizes/font_size = 30
 text = "CREDITS"
 
 [node name="Label" type="Label" parent="." unique_id=797109007]
@@ -51,12 +51,12 @@ vertical_alignment = 1
 
 [node name="Help" type="Button" parent="." unique_id=1596197624]
 layout_mode = 0
-offset_left = 1025.0
-offset_top = 525.0
-offset_right = 1125.0
-offset_bottom = 625.0
+offset_left = 400.0
+offset_top = 400.0
+offset_right = 750.0
+offset_bottom = 500.0
 theme_override_font_sizes/font_size = 50
-text = "?"
+text = "HOW TO PLAY"
 
 [connection signal="pressed" from="Start" to="." method="_start"]
 [connection signal="pressed" from="Exit" to="." method="_exit"]

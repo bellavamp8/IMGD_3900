@@ -16,4 +16,11 @@ offset_bottom = 625.0
 theme_override_font_sizes/font_size = 50
 text = "BACK"
 
+[node name="Invincibility" type="CheckButton" parent="." unique_id=1800925611]
+layout_mode = 0
+offset_left = 1104.0
+offset_top = 620.0
+offset_right = 1148.0
+offset_bottom = 644.0
+
 [connection signal="pressed" from="Back" to="." method="_main_menu"]
