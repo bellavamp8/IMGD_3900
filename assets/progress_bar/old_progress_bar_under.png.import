@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4mg82vx4tgq4"
-path="res://.godot/imported/progress bar_fill.png-ffff9bf1227dbb101d92eb0d39120847.ctex"
+uid="uid://b7yks0m61fqno"
+path="res://.godot/imported/old_progress_bar_under.png-04665bcc3ff031bb7832f44bedaa197f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/progress_bar/progress bar_fill.png"
-dest_files=["res://.godot/imported/progress bar_fill.png-ffff9bf1227dbb101d92eb0d39120847.ctex"]
+source_file="res://assets/progress_bar/old_progress_bar_under.png"
+dest_files=["res://.godot/imported/old_progress_bar_under.png-04665bcc3ff031bb7832f44bedaa197f.ctex"]
 
 [params]
 
