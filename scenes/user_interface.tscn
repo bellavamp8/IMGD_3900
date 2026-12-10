@@ -1,17 +1,21 @@
 [gd_scene format=3 uid="uid://bvaieq823o3ce"]
 
 [ext_resource type="Script" uid="uid://3cbah41rm1b" path="res://scripts/timer.gd" id="1_kxhmu"]
-[ext_resource type="Texture2D" uid="uid://b7yks0m61fqno" path="res://assets/progress_bar/old_progress_bar_under.png" id="2_0jl8t"]
+[ext_resource type="FontFile" uid="uid://e6bo8ablu30" path="res://assets/progress_bar/Peaberry-Mono.otf" id="2_lmgon"]
 [ext_resource type="AudioStream" uid="uid://bwclwi7gskanf" path="res://audio/music/alarm.wav" id="2_r3lf1"]
-[ext_resource type="Texture2D" uid="uid://duy62g6cwdl7l" path="res://assets/progress_bar/old_progress_bar_over.png" id="3_up53h"]
-[ext_resource type="Texture2D" uid="uid://4mg82vx4tgq4" path="res://assets/progress_bar/old_progress bar_fill.png" id="4_r3lf1"]
+[ext_resource type="Texture2D" uid="uid://ck1ifdr1yk5bp" path="res://assets/progress_bar/progress_bar_under.png" id="3_lmgon"]
 [ext_resource type="Script" uid="uid://cyg3p3phxig7y" path="res://scripts/texture_progress_bar.gd" id="5_up53h"]
+[ext_resource type="Texture2D" uid="uid://lsmgla6dal06" path="res://assets/progress_bar/progress_bar_fill.png" id="5_xsrv6"]
+[ext_resource type="Texture2D" uid="uid://dlq8rik3d418j" path="res://assets/background/door.png" id="7_xsrv6"]
+[ext_resource type="Script" uid="uid://d3ggnc2114sgq" path="res://scenes/door_number.gd" id="8_sdud1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_i7dvk"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_juc2q"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0jl8t"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sdud1"]
 
 [node name="Control" type="Control" unique_id=239101405]
 layout_mode = 3
@@ -23,16 +27,20 @@ grow_vertical = 2
 
 [node name="Timer" type="Panel" parent="." unique_id=789841193]
 layout_mode = 0
-offset_right = 78.0
-offset_bottom = 22.0
+offset_left = 513.0
+offset_top = 4.0
+offset_right = 602.0
+offset_bottom = 26.0
 script = ExtResource("1_kxhmu")
 
 [node name="Minutes" type="Label" parent="Timer" unique_id=265299863]
 layout_mode = 0
-offset_left = -15.0
-offset_top = -1.0
-offset_right = 26.0
-offset_bottom = 22.0
+offset_left = -7.0
+offset_top = 2.0
+offset_right = 34.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("2_lmgon")
+theme_override_font_sizes/font_size = 24
 text = "00:"
 label_settings = SubResource("LabelSettings_i7dvk")
 horizontal_alignment = 2
@@ -40,10 +48,12 @@ vertical_alignment = 1
 
 [node name="Seconds" type="Label" parent="Timer" unique_id=1160086573]
 layout_mode = 0
-offset_left = 9.0
-offset_top = -1.0
-offset_right = 49.0
-offset_bottom = 22.0
+offset_left = 20.0
+offset_top = 2.0
+offset_right = 60.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("2_lmgon")
+theme_override_font_sizes/font_size = 24
 text = "00."
 label_settings = SubResource("LabelSettings_juc2q")
 horizontal_alignment = 2
@@ -51,10 +61,12 @@ vertical_alignment = 1
 
 [node name="Msecs" type="Label" parent="Timer" unique_id=436215943]
 layout_mode = 0
-offset_left = 36.0
-offset_top = -1.0
-offset_right = 76.0
-offset_bottom = 22.0
+offset_left = 46.0
+offset_top = 2.0
+offset_right = 86.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("2_lmgon")
+theme_override_font_sizes/font_size = 24
 text = "000"
 label_settings = SubResource("LabelSettings_0jl8t")
 horizontal_alignment = 2
@@ -65,23 +77,38 @@ stream = ExtResource("2_r3lf1")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=133195580]
 layout_mode = 0
-offset_left = 399.0
-offset_top = 29.0
-offset_right = 724.0
-offset_bottom = 93.0
+offset_left = 376.0
+offset_top = 31.0
+offset_right = 701.0
+offset_bottom = 95.0
 rounded = true
 nine_patch_stretch = true
-texture_under = ExtResource("2_0jl8t")
-texture_over = ExtResource("3_up53h")
-texture_progress = ExtResource("4_r3lf1")
+texture_under = ExtResource("3_lmgon")
+texture_progress = ExtResource("5_xsrv6")
 script = ExtResource("5_up53h")
 
-[node name="BarText" type="Label" parent="TextureProgressBar" unique_id=1198449522]
-layout_mode = 0
-offset_left = 55.0
-offset_top = -23.0
-offset_right = 265.0
+[node name="Door" type="Sprite2D" parent="." unique_id=1954650874]
+position = Vector2(727, 61.5)
+scale = Vector2(1, 1.015625)
+texture = ExtResource("7_xsrv6")
+script = ExtResource("8_sdud1")
+
+[node name="DoorNumber" type="Label" parent="Door" unique_id=757655940]
+offset_left = -15.0
+offset_top = -7.3846154
+offset_right = 25.0
+offset_bottom = 15.615385
+theme_override_fonts/font = ExtResource("2_lmgon")
+text = "000"
+label_settings = SubResource("LabelSettings_sdud1")
+
+[node name="BarText" type="Label" parent="Door" unique_id=1198449522]
+offset_left = -311.0
+offset_top = 33.96923
+offset_right = -11.0
+offset_bottom = 56.96923
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Distance to Next Objective:"
+theme_override_fonts/font = ExtResource("2_lmgon")
+text = "Distance to Next Objective: 00"
 
 [connection signal="value_changed" from="TextureProgressBar" to="TextureProgressBar" method="_on_value_changed"]

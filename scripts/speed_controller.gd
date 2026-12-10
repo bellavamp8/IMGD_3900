@@ -17,6 +17,8 @@ var current_door: int = 0
 var distance_between_objectives = 30;
 var next_objective_door = distance_between_objectives
 var previous_objective_door = 0
+@export var doors_to_obj: = 30
+@export var total_door_number = 30
 @export var objective_number = 1
 var big_clear_lock = false # Makes it so a clear doesn't happen several times when a player meets the objective.
 var mini_clear_lock = false
@@ -94,6 +96,10 @@ func _process(delta: float) -> void:
 		# Increase distance
 		distance += delta * current_speed
 		current_door = int(floor(distance)) / distance_between_doors
+		total_door_number = distance_between_objectives
+		doors_to_obj = distance_between_objectives - current_door
+		
+		
 		
 		
 		if (current_door % (distance_between_objectives / 3) == 0) and (current_door != 0):
