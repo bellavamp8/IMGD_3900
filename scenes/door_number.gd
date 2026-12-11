@@ -11,7 +11,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	door = int(speed_controller.total_door_number)
-	distance_counter = int(speed_controller.doors_to_obj)
+	door = speed_controller.next_objective_door
+	distance_counter = door - speed_controller.current_door
 	$DoorNumber.text = "%03d" % door
 	$BarText.text = "Distance To Next Objective: " + "%02d" % distance_counter
