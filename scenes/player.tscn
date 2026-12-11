@@ -320,7 +320,7 @@ animation = &"Run"
 
 [node name="footsteps" type="AudioStreamPlayer" parent="CharacterBody2D" unique_id=1941456189]
 stream = SubResource("AudioStreamPlaylist_oecdl")
-volume_db = -5.0
+volume_db = -9.062
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=53566211]
 position = Vector2(-9.166666, 12.500001)

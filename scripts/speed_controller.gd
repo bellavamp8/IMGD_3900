@@ -3,7 +3,7 @@ extends Node2D
 # Speed variables
 # Acceleration curve scales with both max speed and accel factor
 @export var start_speed: float = 150
-@export var max_speed: float = 500
+@export var max_speed: float = 700
 @export var accel_factor: float = 0.07
 var current_speed = start_speed
 
@@ -128,47 +128,47 @@ func objectiveclear() -> void:
 
 	if (objective_number == 2):
 		start_speed = 225
-		max_speed = 750
+		max_speed = 900
 		accel_factor = 0.14
 		distance_between_objectives = randi_range(57, 63)
 	if (objective_number == 3):
 		start_speed = 338
-		max_speed = 1075
+		max_speed = 1100
 		accel_factor = 0.21
 		distance_between_objectives = randi_range(85, 95)
 	if (objective_number == 4):
 		start_speed = 507
-		max_speed = 1613
+		max_speed = 1500
 		accel_factor = 0.28
 		distance_between_objectives = randi_range(114, 126)
 	if (objective_number == 5):
 		start_speed = 507
-		max_speed = 1613
+		max_speed = 1500
 		accel_factor = 0.28
 		distance_between_objectives = randi_range(114, 126)
 	if (objective_number == 6):
 		start_speed = 760
-		max_speed = 2419
+		max_speed = 2200
 		accel_factor = 0.35
 		distance_between_objectives = randi_range(142, 157)
 	if (objective_number == 7):
 		start_speed = 760
-		max_speed = 2419
+		max_speed = 2200
 		accel_factor = 0.35
 		distance_between_objectives = randi_range(142, 157)
 	if (objective_number == 8):
 		start_speed = 1140
-		max_speed = 3628
+		max_speed = 3000
 		accel_factor = 0.49
 		distance_between_objectives = randi_range(171, 189)
 	if (objective_number == 9):
 		start_speed = 1140
-		max_speed = 3628
+		max_speed = 3000
 		accel_factor = 0.49
 		distance_between_objectives = randi_range(171, 189)
 	if (objective_number > 9):
 		start_speed = 1710
-		max_speed = 5000
+		max_speed = 4000
 		accel_factor = 0.56
 		distance_between_objectives = randi_range(200, 220)
 

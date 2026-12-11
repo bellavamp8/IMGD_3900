@@ -25,7 +25,7 @@ func _process(delta: float) -> void:
 		if speed_controller.get_distance() - last_spawn_location >= spawn_distance: # Spawn an obstacle
 			last_spawn_location = speed_controller.get_distance()
 			spawn_distance = randf_range(MIN_SPAWN_DISTANCE, MAX_SPAWN_DISTANCE)
-			spawn_distance += speed_controller.objective_number * 150 # Increase distance between spawns at higher objectives
+			spawn_distance += speed_controller.objective_number * 200 # Increase distance between spawns at higher objectives
 			
 			var pattern_name = Obstacles.get_patterns_by_stage(speed_controller.miniobjective).pick_random()
 			var pattern = Obstacles.get_pattern(pattern_name)
