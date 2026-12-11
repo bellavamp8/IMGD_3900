@@ -50,9 +50,9 @@ static var _patterns_by_stage: Dictionary = {
 	7: ["single_cart_mop", "single_cart_towels", "tree_and_her_kids", "plant_pc", "pc_altar"],
 	8: ["sign_and_cart_mop", "sign_and_cart_towels"],
 	# Objective 4
-	9: ["single_ghost", "haunted_cart"],
+	9: ["single_ghost"],
 	10: ["single_gc", "wet_glass", "towel_glass"],
-	11: ["line_of_carts_empty"],
+	11: ["line_of_carts_empty", "haunted_cart"],
 	# Objective 5
 	12: ["line_of_carts_mop", "line_of_carts_towels"],
 	13: ["jumpscare_1", "jumpscare_2"],
