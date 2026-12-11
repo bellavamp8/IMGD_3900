@@ -5,6 +5,7 @@ extends Node2D
 @onready var character_body = get_node("/root/Game/Player/CharacterBody2D")
 @onready var area: Area2D = $Area2D
 @onready var scrolling = true
+@onready var invincible = false
 
 ## List of all animated sprites that comprise the obstacle
 @export var animated_sprites: Array[AnimatedSprite2D]
@@ -26,6 +27,14 @@ func is_scrolling() -> void:
 func scrolling_again() -> void:
 	scrolling = true
 
+func is_invincible() -> void:
+	invincible = true
+	print("invincible")
+
+func is_not_invincible() -> void:
+	invincible = false
+	print("vincible")
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if scrolling:
@@ -38,7 +47,8 @@ func _process(delta: float) -> void:
 func _on_body_shape_entered(_body_rid: RID, body: Node2D, _body_shape_index: int, local_shape_index: int) -> void:
 	if body is CharacterBody2D:
 		var speed_multiplier = collision_speed_multipliers[local_shape_index]
-		speed_controller.set_speed(speed_controller.get_speed() * speed_multiplier)
+		if not invincible:
+			speed_controller.set_speed(speed_controller.get_speed() * speed_multiplier)
 		area.set_deferred("monitoring", false)
 		for sprite in animated_sprites:
 			sprite.play("Hit")

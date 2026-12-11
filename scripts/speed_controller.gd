@@ -77,6 +77,8 @@ func freeze_for_time(time: float) -> void:
 	
 func unfreeze() -> void:
 	frozen = false
+	get_tree().call_group("player", "is_not_finished")
+	get_tree().call_group("background", "scrolling_again")
 	
 func is_frozen() -> bool:
 	return frozen
@@ -118,7 +120,9 @@ func _process(delta: float) -> void:
 
 
 func objectiveclear() -> void:
-	freeze_for_time(8)
+	get_tree().call_group("background", "_show_door")
+	get_tree().call_group("player", "_objective_clear")
+	freeze_for_time(5)
 	
 	big_clear_lock = true
 	clear_objective_sound.play()

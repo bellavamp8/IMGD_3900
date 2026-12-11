@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dkmnl7iuyvt2o"]
+
+[ext_resource type="Texture2D" uid="uid://bnur0e3g054qf" path="res://assets/background/door_spritesheet.png" id="1_ba8gm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6xrn"]
+atlas = ExtResource("1_ba8gm")
+region = Rect2(48, 0, 48, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0phs7"]
+atlas = ExtResource("1_ba8gm")
+region = Rect2(0, 0, 48, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_stdwv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6xrn")
+}],
+"loop": 1,
+"name": &"Closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0phs7")
+}],
+"loop": 1,
+"name": &"Open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kvpfn"]
+size = Vector2(97, 192)
+
+[node name="Door" type="Node2D" unique_id=683333426]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=196907195]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_stdwv")
+animation = &"Closed"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1925354455]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1828554340]
+position = Vector2(-23.5, -24)
+shape = SubResource("RectangleShape2D_kvpfn")
