@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://br7mwbswjs0ph"
-path="res://.godot/imported/bellhop_ghost_128_sprite.png-96057da3a5853758e2c3bac665d9cc6f.ctex"
+path="res://.godot/imported/ghost_sprite.png-0b5f0a0efd0e06ec912c4b913e166705.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/obstacles/bellhop_ghost_128_sprite.png"
-dest_files=["res://.godot/imported/bellhop_ghost_128_sprite.png-96057da3a5853758e2c3bac665d9cc6f.ctex"]
+source_file="res://assets/obstacles/ghost_sprite.png"
+dest_files=["res://.godot/imported/ghost_sprite.png-0b5f0a0efd0e06ec912c4b913e166705.ctex"]
 
 [params]
 

@@ -22,6 +22,10 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = 2.0
+offset_right = -6.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -77,9 +81,9 @@ stream = ExtResource("2_r3lf1")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=133195580]
 layout_mode = 0
-offset_left = 376.0
+offset_left = 291.0
 offset_top = 31.0
-offset_right = 701.0
+offset_right = 803.0
 offset_bottom = 95.0
 rounded = true
 nine_patch_stretch = true
@@ -88,7 +92,7 @@ texture_progress = ExtResource("5_xsrv6")
 script = ExtResource("5_up53h")
 
 [node name="Door" type="Sprite2D" parent="." unique_id=1954650874]
-position = Vector2(727, 61.5)
+position = Vector2(829, 61.5)
 scale = Vector2(1, 1.015625)
 texture = ExtResource("7_xsrv6")
 script = ExtResource("8_sdud1")
@@ -103,10 +107,10 @@ text = "000"
 label_settings = SubResource("LabelSettings_sdud1")
 
 [node name="BarText" type="Label" parent="Door" unique_id=1198449522]
-offset_left = -311.0
-offset_top = 33.96923
-offset_right = -11.0
-offset_bottom = 56.96923
+offset_left = -413.0
+offset_top = 33.969234
+offset_right = -113.0
+offset_bottom = 56.969234
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_lmgon")
 text = "Distance to Next Objective: 00"

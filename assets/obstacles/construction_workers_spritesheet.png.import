@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgtujic406a1g"
-path="res://.godot/imported/bellhop_ghost_64_spritesheet.png-c82ae4fa3a587053dabf0cdbb9106574.ctex"
+uid="uid://uyftgsc5x65l"
+path="res://.godot/imported/construction_workers_spritesheet.png-427ce0951900d72c81388819c1338b48.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/obstacles/bellhop_ghost_64_spritesheet.png"
-dest_files=["res://.godot/imported/bellhop_ghost_64_spritesheet.png-c82ae4fa3a587053dabf0cdbb9106574.ctex"]
+source_file="res://assets/obstacles/construction_workers_spritesheet.png"
+dest_files=["res://.godot/imported/construction_workers_spritesheet.png-427ce0951900d72c81388819c1338b48.ctex"]
 
 [params]
 

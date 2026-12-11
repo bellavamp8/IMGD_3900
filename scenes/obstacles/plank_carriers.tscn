@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://24x0xe07wdv3"]
+
+[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle_behavior.gd" id="1_uni6m"]
+[ext_resource type="Texture2D" uid="uid://uyftgsc5x65l" path="res://assets/obstacles/construction_workers_spritesheet.png" id="2_egvfs"]
+[ext_resource type="AudioStream" uid="uid://ct203ycioitou" path="res://audio/sound effects/bc_hitheavy_muffled.wav" id="4_mynmr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqqni"]
+atlas = ExtResource("2_egvfs")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tyyc6"]
+atlas = ExtResource("2_egvfs")
+region = Rect2(400, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nq01t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqqni")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tyyc6")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aiqta"]
+atlas = ExtResource("2_egvfs")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uni6m"]
+atlas = ExtResource("2_egvfs")
+region = Rect2(600, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qqqni"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aiqta")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uni6m")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eml84"]
+size = Vector2(225.97408, 29.870117)
+
+[node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
+script = ExtResource("1_uni6m")
+animated_sprites = [NodePath("FrontBottom"), NodePath("BackBottom")]
+collision_speed_multipliers = Array[float]([0.4])
+hit_sound = NodePath("AudioStreamPlayer2D")
+
+[node name="FrontBottom" type="AnimatedSprite2D" parent="." unique_id=1186314889]
+position = Vector2(1247, 394)
+sprite_frames = SubResource("SpriteFrames_nq01t")
+animation = &"Idle"
+
+[node name="BackBottom" type="AnimatedSprite2D" parent="." unique_id=968369824]
+position = Vector2(1447, 394)
+sprite_frames = SubResource("SpriteFrames_qqqni")
+animation = &"Idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=478328798]
+
+[node name="Collision" type="CollisionShape2D" parent="Area2D" unique_id=644826466]
+position = Vector2(1330.0001, 406.5)
+scale = Vector2(0.77, 0.77)
+shape = SubResource("RectangleShape2D_eml84")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=522863883]
+stream = ExtResource("4_mynmr")
+volume_db = 5.0

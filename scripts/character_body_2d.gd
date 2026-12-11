@@ -6,11 +6,13 @@ const JUMP_VELOCITY = -675.0
 const JUMP_CUTOFF_FACTOR = 0.7
 var deathsoundlock = 0;
 var fastfeetlock = 0;
-
+const FAST_FEET_THRESHOLD = 0.8 # Percentage of max speed at which to trigger fast feet
 
 var jump_sound = preload("res://audio/sound effects/bc_jump1.wav")
 var heavy_hit = preload("res://audio/sound effects/bc_hitheavy_muffled.wav")
 var light_hit = preload("res://audio/sound effects/bc_hitlight_muffled.wav")
+const FAST_FEET_VOLUME = 0.07
+
 var sliding = 0;
 var downdash = 0;
 @onready var speed_controller = get_node("/root/Game/SpeedController")
@@ -32,10 +34,11 @@ var step_timer: float = 0.0
 
 func _ready() -> void:
 	FastFeet.play();
+	FastFeet.set_volume_linear(0)
 
 
-func  footstepspeed(delta: float) -> void:
-	if not alive or not is_on_floor() or sliding == 1:
+func footstepspeed(delta: float) -> void:
+	if not alive or speed_controller.is_frozen() or not is_on_floor() or sliding == 1:
 		footsteps.stop()
 		step_timer = 0.0
 		return
@@ -44,8 +47,8 @@ func  footstepspeed(delta: float) -> void:
 	if speed_controller.max_speed > 0:
 		speed_ratio = clampf(speed_controller.current_speed / speed_controller.max_speed, 0.0, 1.0)
 
-	var interval: float = lerp(1.00, 0.1, speed_ratio)
-
+	var interval: float = lerp(0.5, 0.08, speed_ratio)
+	
 	step_timer -= delta
 	if step_timer <= 0.0:
 		footsteps.play()
@@ -88,6 +91,8 @@ func is_not_on_fire() -> void:
 	fire = false
 
 func _physics_process(delta: float) -> void:
+	footstepspeed(delta)
+	
 	if unpaused:
 		if alive:
 			if sliding == 0:
@@ -101,26 +106,23 @@ func _physics_process(delta: float) -> void:
 					downdash = 0;
 					
 				if is_on_floor() and sweating and fire:
-					footsteps.set_stream_paused(false)
 					animated_sprite.play("Run (fire sweat)")
 				elif is_on_floor() and fire:
-					footsteps.set_stream_paused(false)
 					animated_sprite.play("Run (fire)")
 				elif is_on_floor() and sweating:
-					footsteps.set_stream_paused(false)
 					animated_sprite.play("Run (sweat)")
 				elif is_on_floor():
-					footsteps.set_stream_paused(false)
 					animated_sprite.play("Run")
 			
-				if speed_controller.current_speed >= speed_controller.max_speed:
-					is_on_fire()
-					if (fastfeetlock == 0):
-						fastfeetlock = 1;
-						FastFeet.play();
+			# Handle fast feet
+			if speed_controller.current_speed >= speed_controller.max_speed * FAST_FEET_THRESHOLD:
+				is_on_fire()
+				if (fastfeetlock == 0):
+					fastfeetlock = 1;
+					FastFeet.set_volume_linear(FAST_FEET_VOLUME);
 			else:
 				is_not_on_fire()
-				FastFeet.stop();
+				FastFeet.set_volume_linear(0);
 				fastfeetlock = 0;
 
 			# Handle all user inputs
@@ -130,45 +132,35 @@ func _physics_process(delta: float) -> void:
 					sliding = 0;
 					velocity.y = JUMP_VELOCITY
 					play_jump_sound()
-					footsteps.set_stream_paused(true)
 					if sweating and fire:
-						footsteps.set_stream_paused(true)
 						animated_sprite.play("Jump (fire sweat)")
 					elif fire:
-						footsteps.set_stream_paused(true)
 						animated_sprite.play("Jump (fire)")
 					elif sweating:
-						footsteps.set_stream_paused(true)
 						animated_sprite.play("Jump (sweat)")
 					else:
-						footsteps.set_stream_paused(true)
 						animated_sprite.play("Jump")
 						
 				# Slide
 				if Input.is_action_just_pressed("slide"):
 					if is_on_floor():
 						if (sliding != 1):
-							print("SLIDING START"); #####DEBUG ONLY
 							sliding = 1;
 							CollisionBox.disabled = true
 							SlideBox.disabled = false
 							if sweating and fire:
-								footsteps.set_stream_paused(true)
 								animated_sprite.play("Slide (fire sweat)")
 							elif fire:
-								footsteps.set_stream_paused(true)
 								animated_sprite.play("Slide (fire)")
 							elif sweating:
-								footsteps.set_stream_paused(true)
 								animated_sprite.play("Slide (sweat)")
 							else:
-								footsteps.set_stream_paused(true)
 								animated_sprite.play("Slide")
 							await get_tree().create_timer(0.75).timeout
 							sliding = 0;
 							CollisionBox.disabled = false
 							SlideBox.disabled = true
-							print("SLIDING END"); #####DEBUG ONLY
+							
 				# Down Dash
 					elif (downdash == 0):
 						downdash = 1;
