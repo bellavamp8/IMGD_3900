@@ -38,21 +38,25 @@ static func get_scene_path(obstacle: Obstacle) -> String:
 # Each list contains the patterns that get introduced in that stage, not including previous ones
 static var _patterns_by_stage: Dictionary = {
 	# Objective 1
-	0: ["single_plant", "single_wfs"],
-	1: [],
+	0: ["single_plant"],
+	1: ["single_wfs"],
 	2: ["two_plants"],
 	# Objective 2
 	3: ["single_chandelier"],
 	4: ["sign_and_chandelier", "chandelier_and_plant", "single_tree"],
-	5: ["tree_and_chandelier", "plant_altar"],
+	5: ["tree_and_chandelier", "plant_altar", "three_plants"],
 	# Objective 3
-	6: ["single_cart_empty", "sign_and_cart_empty"],
-	7: ["single_cart_mop", "single_cart_towels", "tree_and_her_kids"],
+	6: ["single_cart_empty", "sign_and_cart_empty", "single_pc"],
+	7: ["single_cart_mop", "single_cart_towels", "tree_and_her_kids", "plant_pc", "pc_altar"],
 	8: ["sign_and_cart_mop", "sign_and_cart_towels"],
 	# Objective 4
-	9: ["line_of_carts_empty"],
-	10: [],
-	11: ["line_of_carts_mop", "line_of_carts_towels"],
+	9: ["single_ghost", "haunted_cart"],
+	10: ["single_gc", "wet_glass", "towel_glass"],
+	11: ["line_of_carts_empty"],
+	# Objective 5
+	12: ["line_of_carts_mop", "line_of_carts_towels"],
+	13: ["jumpscare_1", "jumpscare_2"],
+	14: [],
 }
 
 ## Returns all patterns that can generate at the current difficulty stage (miniobjective).
@@ -95,6 +99,15 @@ static var _patterns: Dictionary = {
 	"line_of_carts_empty": [Obstacle.CLEANING_CART_EMPTY, Obstacle.CLEANING_CART_EMPTY, Obstacle.CLEANING_CART_EMPTY],
 	"line_of_carts_mop": [Obstacle.CLEANING_CART_EMPTY, Obstacle.CLEANING_CART_MOP, Obstacle.CLEANING_CART_EMPTY],
 	"line_of_carts_towels": [Obstacle.CLEANING_CART_EMPTY, Obstacle.CLEANING_CART_TOWELS, Obstacle.CLEANING_CART_EMPTY],
+	"wet_glass": [Obstacle.GLASS_CARRIERS, Obstacle.BLANK, Obstacle.WET_FLOOR_SIGN],
+	"haunted_cart": [Obstacle.CLEANING_CART_MOP, Obstacle.BLANK, Obstacle.GHOST],
+	"plant_pc": [Obstacle.POTTED_PLANT, Obstacle.BLANK, Obstacle.PLANK_CARRIERS],
+	"towel_glass": [Obstacle.CLEANING_CART_TOWELS, Obstacle.BLANK, Obstacle.GLASS_CARRIERS],
+
+	# Longer
+	"pc_altar": [Obstacle.CHANDELIER, Obstacle.PLANK_CARRIERS, Obstacle.BLANK, Obstacle.CHANDELIER],
+	"jumpscare_1": [Obstacle.PLANK_CARRIERS, Obstacle.CHANDELIER, Obstacle.POTTED_PLANT, Obstacle.CHANDELIER, Obstacle.GHOST],
+	"jumpscare_2": [Obstacle.TREE, Obstacle.BLANK, Obstacle.GLASS_CARRIERS, Obstacle.BLANK, Obstacle.CLEANING_CART_EMPTY, Obstacle.BLANK, Obstacle.GHOST],
 }
 
 ## Returns the requested pattern as an array of obstacles.

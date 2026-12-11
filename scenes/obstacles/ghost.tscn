@@ -32,7 +32,7 @@ size = Vector2(177.92197, 192.20776)
 [node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
 script = ExtResource("1_324og")
 animated_sprites = [NodePath("Base")]
-collision_speed_multipliers = Array[float]([0.5, 0.8])
+collision_speed_multipliers = Array[float]([0.2, 0.8])
 hit_sound = NodePath("AudioStreamPlayer2D")
 
 [node name="Base" type="AnimatedSprite2D" parent="." unique_id=1186314889]
