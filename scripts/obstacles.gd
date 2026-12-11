@@ -11,6 +11,9 @@ enum Obstacle {
 	CLEANING_CART_TOWELS,
 	TREE,
 	CHANDELIER,
+	GHOST,
+	GLASS_CARRIERS,
+	PLANK_CARRIERS,
 }
 
 # Paths to obstacle scenes
@@ -22,6 +25,9 @@ static var _scene_paths: Dictionary = {
 	Obstacle.CLEANING_CART_TOWELS: "res://scenes/obstacles/cleaning_cart_towels.tscn",
 	Obstacle.TREE: "res://scenes/obstacles/tree.tscn",
 	Obstacle.CHANDELIER: "res://scenes/obstacles/chandelier.tscn",
+	Obstacle.GHOST: "res://scenes/obstacles/ghost.tscn",
+	Obstacle.GLASS_CARRIERS: "res://scenes/obstacles/glass_carriers.tscn",
+	Obstacle.PLANK_CARRIERS: "res://scenes/obstacles/plank_carriers.tscn",
 }
 
 ## Returns the resource location path for a given obstacle's scene.
@@ -69,6 +75,9 @@ static var _patterns: Dictionary = {
 	"single_cart_empty": [Obstacle.CLEANING_CART_EMPTY],
 	"single_cart_mop": [Obstacle.CLEANING_CART_MOP],
 	"single_cart_towels": [Obstacle.CLEANING_CART_TOWELS],
+	"single_ghost": [Obstacle.GHOST],
+	"single_gc": [Obstacle.GLASS_CARRIERS],
+	"single_pc": [Obstacle.PLANK_CARRIERS],
 	
 	# Length 2
 	"two_plants": [Obstacle.POTTED_PLANT, Obstacle.POTTED_PLANT],

@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://ctjtj46ssuusn"]
+
+[ext_resource type="Script" uid="uid://dxmp5ghd27mgm" path="res://scripts/obstacle_behavior.gd" id="1_xcpfx"]
+[ext_resource type="Texture2D" uid="uid://uyftgsc5x65l" path="res://assets/obstacles/construction_workers_spritesheet.png" id="2_kmxx0"]
+[ext_resource type="Texture2D" uid="uid://cm67sav4nblun" path="res://assets/blank_spritesheet.png" id="3_hb2nm"]
+[ext_resource type="AudioStream" uid="uid://ct203ycioitou" path="res://audio/sound effects/bc_hitheavy_muffled.wav" id="4_jhbu6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqqni"]
+atlas = ExtResource("2_kmxx0")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x00ni"]
+atlas = ExtResource("2_kmxx0")
+region = Rect2(1200, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nq01t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqqni")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x00ni")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bm71d"]
+atlas = ExtResource("3_hb2nm")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7br82"]
+atlas = ExtResource("2_kmxx0")
+region = Rect2(2000, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jhbu6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bm71d")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7br82")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aiqta"]
+atlas = ExtResource("2_kmxx0")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ps1ca"]
+atlas = ExtResource("2_kmxx0")
+region = Rect2(1400, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qqqni"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aiqta")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ps1ca")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84g44"]
+atlas = ExtResource("3_hb2nm")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hcmag"]
+atlas = ExtResource("2_kmxx0")
+region = Rect2(2200, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x00ni"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84g44")
+}],
+"loop": 1,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hcmag")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eml84"]
+size = Vector2(225.97408, 296.10388)
+
+[node name="Obstacle" type="Node2D" unique_id=1661161340 node_paths=PackedStringArray("animated_sprites", "hit_sound") groups=["background"]]
+script = ExtResource("1_xcpfx")
+animated_sprites = [NodePath("FrontBottom"), NodePath("FrontTop"), NodePath("BackBottom"), NodePath("BackTop")]
+collision_speed_multipliers = Array[float]([0.2])
+hit_sound = NodePath("AudioStreamPlayer2D")
+
+[node name="FrontBottom" type="AnimatedSprite2D" parent="." unique_id=1186314889]
+position = Vector2(1247, 394)
+sprite_frames = SubResource("SpriteFrames_nq01t")
+animation = &"Idle"
+
+[node name="FrontTop" type="AnimatedSprite2D" parent="." unique_id=848765623]
+position = Vector2(1247, 194)
+sprite_frames = SubResource("SpriteFrames_jhbu6")
+animation = &"Idle"
+
+[node name="BackBottom" type="AnimatedSprite2D" parent="." unique_id=968369824]
+position = Vector2(1447, 394)
+sprite_frames = SubResource("SpriteFrames_qqqni")
+animation = &"Idle"
+
+[node name="BackTop" type="AnimatedSprite2D" parent="." unique_id=1774018778]
+position = Vector2(1447, 194)
+sprite_frames = SubResource("SpriteFrames_x00ni")
+animation = &"Idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=478328798]
+
+[node name="Collision" type="CollisionShape2D" parent="Area2D" unique_id=644826466]
+position = Vector2(1330.0001, 304)
+scale = Vector2(0.77, 0.77)
+shape = SubResource("RectangleShape2D_eml84")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=522863883]
+stream = ExtResource("4_jhbu6")
+volume_db = 5.0
